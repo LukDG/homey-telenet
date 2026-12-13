@@ -57,6 +57,7 @@ class TvBoxDevice extends Homey.Device {
 
   _detach() {
     if (this._playheadTimer) this.homey.clearInterval(this._playheadTimer);
+    if (this._offTimer) this.homey.clearTimeout(this._offTimer);
     this.account.removeListener('box', this._onBox);
     this.account.removeListener('account', this._onAccount);
   }
@@ -97,6 +98,9 @@ class TvBoxDevice extends Homey.Device {
     if (this.account.status === 'connected' && !this.getAvailable()) await this.setAvailable();
 
     const status = STATUS_MAP[box.state] || 'unknown';
+    // A box that goes to standby and wakes again within a few seconds (for example the inactivity
+    // prompt answered right away) is not reported as "off": see the setting standby_delay.
+    if (this._holdOff(status)) return;
     const running = status === 'running';
     const inApp = box.sourceType === 'app';
     const program = running ? (box.episode && box.program ? `${box.program} – ${box.episode}` : box.program) : null;
@@ -123,6 +127,35 @@ class TvBoxDevice extends Homey.Device {
     const known = running && !!box.sourceType;
     this._updateImage(known ? box.image : null, isLogo ? 'logo' : 'picture', known); // not awaited: may take a moment
     this._fireTriggers(status, box);
+  }
+
+  /** True while a switch from "running" to off is held back for standby_delay seconds. */
+  _holdOff(status) {
+    const raw = this.getSetting('standby_delay');
+    const delay = raw === null || raw === undefined ? 5 : Math.max(0, Number(raw) || 0);
+    const goingOff = status !== 'running' && status !== 'unknown';
+    if (goingOff && delay > 0 && !this._offConfirmed && this.prev && this.prev.status === 'running') {
+      if (!this._offTimer) {
+        this._offSince = Date.now();
+        this._offTimer = this.homey.setTimeout(() => {
+          this._offTimer = null;
+          this._offConfirmed = true;
+          this._apply(this.box)
+            .catch((e) => this.error(e))
+            .finally(() => { this._offConfirmed = false; });
+        }, delay * 1000);
+      }
+      return true;
+    }
+    if (this._offTimer) {
+      this.homey.clearTimeout(this._offTimer);
+      this._offTimer = null;
+      if (status === 'running') {
+        const s = ((Date.now() - this._offSince) / 1000).toFixed(1);
+        this.homey.app.logger.log(`[${this.getName()}] short standby (${s} s) not reported`);
+      }
+    }
+    return false;
   }
 
   _time(unixS) {

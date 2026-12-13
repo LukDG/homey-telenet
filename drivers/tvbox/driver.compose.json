@@ -247,6 +247,47 @@
           }
         }
       ]
+    },
+    {
+      "id": "standby_delay",
+      "type": "number",
+      "label": {
+        "en": "Delay before standby (seconds)",
+        "nl": "Vertraging voor stand-by (seconden)",
+        "de": "Verzögerung vor Standby (Sekunden)",
+        "fr": "Délai avant la veille (secondes)",
+        "it": "Ritardo prima dello standby (secondi)",
+        "sv": "Fördröjning före viloläge (sekunder)",
+        "no": "Forsinkelse før hvilemodus (sekunder)",
+        "es": "Retardo antes del modo de espera (segundos)",
+        "da": "Forsinkelse før standby (sekunder)",
+        "ru": "Задержка перед режимом ожидания (секунды)",
+        "pl": "Opóźnienie przed czuwaniem (sekundy)",
+        "ko": "대기 모드 전 지연(초)",
+        "ar": "التأخير قبل وضع الاستعداد (ثوانٍ)"
+      },
+      "hint": {
+        "en": "The box is only reported as off once it stays off this long, so a short standby does not start your 'turned off' Flows. 0 = report immediately.",
+        "nl": "De box wordt pas als uit gemeld als hij zo lang uit blijft, zodat een korte stand-by je 'uitgeschakeld'-Flows niet start. 0 = meteen melden.",
+        "de": "Die Box wird erst als aus gemeldet, wenn sie so lange aus bleibt, damit ein kurzes Standby deine „ausgeschaltet“-Flows nicht startet. 0 = sofort melden.",
+        "fr": "La box n'est signalée éteinte que si elle le reste aussi longtemps, pour qu'une brève mise en veille ne lance pas vos Flows « éteint ». 0 = signaler immédiatement.",
+        "it": "Il box viene segnalato come spento solo se resta spento così a lungo, così un breve standby non avvia i tuoi Flow «spento». 0 = segnala subito.",
+        "sv": "Boxen rapporteras som avstängd först när den förblir av så länge, så att ett kort viloläge inte startar dina ”avstängd”-Flows. 0 = rapportera direkt.",
+        "no": "Boksen meldes som av først når den forblir av så lenge, slik at en kort hvilemodus ikke starter «slått av»-Flowene dine. 0 = meld med en gang.",
+        "es": "El decodificador solo se indica como apagado si sigue apagado este tiempo, para que una breve espera no active tus Flows «apagado». 0 = indicar al instante.",
+        "da": "Boksen meldes først som slukket, når den forbliver slukket så længe, så en kort standby ikke starter dine »slukket«-Flows. 0 = meld med det samme.",
+        "ru": "Приставка считается выключенной, только если остаётся выключенной так долго, чтобы кратковременный режим ожидания не запускал ваши сценарии «выключено». 0 = сразу.",
+        "pl": "Dekoder jest zgłaszany jako wyłączony dopiero, gdy pozostaje wyłączony tak długo, aby krótkie czuwanie nie uruchamiało Twoich Flow „wyłączono”. 0 = od razu.",
+        "ko": "박스가 이 시간 동안 계속 꺼져 있을 때만 꺼짐으로 알립니다. 짧은 대기 모드로 '꺼짐' 플로우가 실행되지 않습니다. 0 = 즉시 알림.",
+        "ar": "لا يُبلَّغ عن إيقاف الجهاز إلا إذا بقي متوقفًا هذه المدة، حتى لا يؤدي استعداد قصير إلى تشغيل تدفقات «أُوقف». 0 = الإبلاغ فورًا."
+      },
+      "value": 5,
+      "min": 0,
+      "max": 120,
+      "step": 1,
+      "units": {
+        "en": "s"
+      }
     }
   ]
 }

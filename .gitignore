@@ -4,4 +4,4 @@ env.json
 *.zip
 __pycache__/
 token.txt
-_repo.tar
+_repo*.tar

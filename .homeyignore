@@ -5,4 +5,4 @@ scripts/
 test/
 *.zip
 token.txt
-_repo.tar
+_repo*.tar

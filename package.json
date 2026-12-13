@@ -1,6 +1,6 @@
 {
   "name": "be.lukdg.telenet",
-  "version": "2026.1213.0",
+  "version": "2026.1213.1",
   "private": true,
   "description": "Homey app for the Telenet TV-box (LG Horizon platform)",
   "main": "app.js",
