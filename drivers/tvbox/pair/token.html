@@ -1,0 +1,80 @@
+<style>
+  .tn { font-family: inherit; padding: 4px 2px; line-height: 1.45; }
+  .tn h2 { font-size: 1.1em; margin: 0 0 8px; }
+  .tn ol { padding-left: 20px; margin: 6px 0 12px; }
+  .tn li { margin-bottom: 6px; }
+  .tn code { background: rgba(127,127,127,.15); padding: 1px 4px; border-radius: 4px; word-break: break-all; font-size: .9em; }
+  .tn textarea { width: 100%; min-height: 90px; box-sizing: border-box; font-family: monospace; font-size: 12px; padding: 8px; }
+  .tn .hint { opacity: .75; font-size: .9em; }
+  .tn .status { margin-top: 10px; min-height: 1.4em; }
+  .tn .status.err { color: #d9302c; }
+  .tn .status.ok { color: #2a9d43; }
+  .tn details { margin: 8px 0 12px; }
+  .tn summary { cursor: pointer; }
+</style>
+
+<div class="tn">
+  <p id="known" class="status ok" style="display:none"></p>
+  <h2 data-i18n="pair.title"></h2>
+  <p data-i18n="pair.intro"></p>
+  <ol>
+    <li data-i18n="pair.step1"></li>
+    <li data-i18n="pair.step2"></li>
+    <li data-i18n="pair.step3"></li>
+  </ol>
+  <details>
+    <summary data-i18n="pair.alt_title"></summary>
+    <p data-i18n="pair.alt_text"></p>
+    <p><code>javascript:prompt('token',localStorage.getItem('flutter._WEB_SECURE_STORAGE_refreshToken'))</code></p>
+  </details>
+  <textarea id="token" spellcheck="false" autocomplete="off"></textarea>
+  <p class="hint" data-i18n="pair.hint"></p>
+  <button id="go" class="homey-button-primary-full" data-i18n="pair.connect"></button>
+  <p id="status" class="status"></p>
+</div>
+
+<script type="text/javascript">
+  (function () {
+    var el = function (id) { return document.getElementById(id); };
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].innerHTML = Homey.__(nodes[i].getAttribute('data-i18n'), { key: '<code>flutter._WEB_SECURE_STORAGE_refreshToken</code>', site: '<code>www.telenet.tv</code>' });
+    }
+    Homey.setTitle(Homey.__('pair.window_title'));
+
+    Homey.emit('account_status', {}).then(function (res) {
+      if (res && res.status === 'connected' && !res.repair) {
+        // Already logged in: go straight to the box list.
+        Homey.showView('list_devices');
+      } else if (res && res.status === 'connected' && res.repair) {
+        el('known').style.display = 'block';
+        el('known').textContent = Homey.__('pair.already_connected');
+      }
+    }).catch(function () {});
+
+    el('go').addEventListener('click', function () {
+      var token = el('token').value.trim().replace(/^"+|"+$/g, '');
+      var status = el('status');
+      status.className = 'status';
+      if (token.length < 20) {
+        status.className = 'status err';
+        status.textContent = Homey.__('errors.token_invalid');
+        return;
+      }
+      el('go').disabled = true;
+      status.textContent = Homey.__('pair.connecting');
+      Homey.emit('token', { token: token }).then(function (res) {
+        status.className = 'status ok';
+        status.textContent = Homey.__('pair.connected', { count: (res && res.boxes) || 0 });
+        setTimeout(function () {
+          if (document.body.getAttribute('data-repair') === '1') Homey.done();
+          else Homey.showView('list_devices');
+        }, 800);
+      }).catch(function (err) {
+        el('go').disabled = false;
+        status.className = 'status err';
+        status.textContent = (err && err.message) || String(err);
+      });
+    });
+  })();
+</script>

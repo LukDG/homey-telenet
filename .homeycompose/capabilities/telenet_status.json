@@ -1,0 +1,114 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Status",
+    "nl": "Status",
+    "de": "Status",
+    "fr": "Statut",
+    "it": "Stato",
+    "sv": "Status",
+    "no": "Status",
+    "es": "Estado",
+    "da": "Status",
+    "ru": "Статус",
+    "pl": "Stan",
+    "ko": "상태",
+    "ar": "الحالة"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/status.svg",
+  "values": [
+    {
+      "id": "running",
+      "title": {
+        "en": "On",
+        "nl": "Aan",
+        "de": "Ein",
+        "fr": "Allumée",
+        "it": "Accesa",
+        "sv": "På",
+        "no": "På",
+        "es": "Encendido",
+        "da": "Tændt",
+        "ru": "Включена",
+        "pl": "Włączony",
+        "ko": "켜짐",
+        "ar": "قيد التشغيل"
+      }
+    },
+    {
+      "id": "standby",
+      "title": {
+        "en": "Standby",
+        "nl": "Stand-by",
+        "de": "Standby",
+        "fr": "Veille",
+        "it": "Standby",
+        "sv": "Viloläge",
+        "no": "Hvilemodus",
+        "es": "En espera",
+        "da": "Standby",
+        "ru": "Ожидание",
+        "pl": "Czuwanie",
+        "ko": "대기",
+        "ar": "وضع الاستعداد"
+      }
+    },
+    {
+      "id": "network_standby",
+      "title": {
+        "en": "Eco standby",
+        "nl": "Eco-stand-by",
+        "de": "Öko-Standby",
+        "fr": "Veille éco",
+        "it": "Standby eco",
+        "sv": "Eko-viloläge",
+        "no": "Øko-hvilemodus",
+        "es": "Espera eco",
+        "da": "Øko-standby",
+        "ru": "Эко-ожидание",
+        "pl": "Czuwanie eko",
+        "ko": "절전 대기",
+        "ar": "استعداد اقتصادي"
+      }
+    },
+    {
+      "id": "offline",
+      "title": {
+        "en": "Offline",
+        "nl": "Offline",
+        "de": "Offline",
+        "fr": "Hors ligne",
+        "it": "Offline",
+        "sv": "Offline",
+        "no": "Frakoblet",
+        "es": "Desconectado",
+        "da": "Offline",
+        "ru": "Не в сети",
+        "pl": "Offline",
+        "ko": "오프라인",
+        "ar": "غير متصل"
+      }
+    },
+    {
+      "id": "unknown",
+      "title": {
+        "en": "Unknown",
+        "nl": "Onbekend",
+        "de": "Unbekannt",
+        "fr": "Inconnu",
+        "it": "Sconosciuto",
+        "sv": "Okänd",
+        "no": "Ukjent",
+        "es": "Desconocido",
+        "da": "Ukendt",
+        "ru": "Неизвестно",
+        "pl": "Nieznany",
+        "ko": "알 수 없음",
+        "ar": "غير معروف"
+      }
+    }
+  ]
+}

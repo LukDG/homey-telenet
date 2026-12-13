@@ -1,0 +1,29 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Progress",
+    "nl": "Voortgang",
+    "de": "Fortschritt",
+    "fr": "Progression",
+    "it": "Avanzamento",
+    "sv": "Förlopp",
+    "no": "Fremdrift",
+    "es": "Progreso",
+    "da": "Fremskridt",
+    "ru": "Прогресс",
+    "pl": "Postęp",
+    "ko": "진행률",
+    "ar": "التقدم"
+  },
+  "units": {
+    "en": "%"
+  },
+  "decimals": 0,
+  "min": 0,
+  "max": 100,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": false,
+  "icon": "/assets/capabilities/progress.svg"
+}

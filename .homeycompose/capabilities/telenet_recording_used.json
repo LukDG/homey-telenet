@@ -1,0 +1,29 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Recording space used",
+    "nl": "Opnameruimte gebruikt",
+    "de": "Aufnahmespeicher belegt",
+    "fr": "Espace d'enregistrement utilisé",
+    "it": "Spazio registrazioni usato",
+    "sv": "Inspelningsutrymme använt",
+    "no": "Opptaksplass brukt",
+    "es": "Espacio de grabación usado",
+    "da": "Optagelsesplads brugt",
+    "ru": "Занято места для записей",
+    "pl": "Zajęte miejsce na nagrania",
+    "ko": "녹화 공간 사용량",
+    "ar": "مساحة التسجيل المستخدمة"
+  },
+  "units": {
+    "en": "%"
+  },
+  "decimals": 1,
+  "min": 0,
+  "max": 100,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": true,
+  "icon": "/assets/capabilities/recording.svg"
+}

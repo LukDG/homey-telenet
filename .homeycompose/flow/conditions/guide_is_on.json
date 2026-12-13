@@ -1,0 +1,72 @@
+{
+  "title": {
+    "en": "A program is on now (TV guide)",
+    "nl": "Er speelt nu een programma (tv-gids)",
+    "de": "Eine Sendung läuft gerade (TV-Programm)",
+    "fr": "Un programme passe maintenant (guide TV)",
+    "it": "Un programma è in onda ora (guida TV)",
+    "sv": "Ett program visas nu (TV-guide)",
+    "no": "Et program går nå (TV-guide)",
+    "es": "Se emite ahora un programa (guía de TV)",
+    "da": "Et program kører nu (tv-guide)",
+    "ru": "Сейчас идёт передача (телегид)",
+    "pl": "Teraz leci program (przewodnik TV)",
+    "ko": "지금 방송 중인 프로그램(TV 가이드)",
+    "ar": "برنامج يُعرض الآن (دليل البرامج)"
+  },
+  "titleFormatted": {
+    "en": "[[title]] !{{is|is not}} on [[channel]] now",
+    "nl": "[[title]] !{{speelt|speelt niet}} nu op [[channel]]",
+    "de": "[[title]] !{{läuft|läuft nicht}} gerade auf [[channel]]",
+    "fr": "[[title]] !{{passe|ne passe pas}} maintenant sur [[channel]]",
+    "it": "[[title]] !{{è|non è}} in onda ora su [[channel]]",
+    "sv": "[[title]] !{{visas|visas inte}} nu på [[channel]]",
+    "no": "[[title]] !{{går|går ikke}} nå på [[channel]]",
+    "es": "[[title]] !{{se emite|no se emite}} ahora en [[channel]]",
+    "da": "[[title]] !{{kører|kører ikke}} nu på [[channel]]",
+    "ru": "[[title]] сейчас !{{идёт|не идёт}} на [[channel]]",
+    "pl": "[[title]] !{{leci|nie leci}} teraz na [[channel]]",
+    "ko": "[[channel]]에서 지금 [[title]] 방송 !{{중|중 아님}}",
+    "ar": "[[title]] !{{يُعرض|لا يُعرض}} الآن على [[channel]]"
+  },
+  "args": [
+    {
+      "type": "text",
+      "name": "title",
+      "placeholder": {
+        "en": "Title",
+        "nl": "Titel",
+        "de": "Titel",
+        "fr": "Titre",
+        "it": "Titolo",
+        "sv": "Titel",
+        "no": "Tittel",
+        "es": "Título",
+        "da": "Titel",
+        "ru": "Название",
+        "pl": "Tytuł",
+        "ko": "제목",
+        "ar": "العنوان"
+      }
+    },
+    {
+      "type": "autocomplete",
+      "name": "channel",
+      "placeholder": {
+        "en": "Channel",
+        "nl": "Zender",
+        "de": "Sender",
+        "fr": "Chaîne",
+        "it": "Canale",
+        "sv": "Kanal",
+        "no": "Kanal",
+        "es": "Canal",
+        "da": "Kanal",
+        "ru": "Канал",
+        "pl": "Kanał",
+        "ko": "채널",
+        "ar": "القناة"
+      }
+    }
+  ]
+}

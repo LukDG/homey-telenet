@@ -1,0 +1,103 @@
+{
+  "id": "be.lukdg.telenet",
+  "version": "2026.1213.0",
+  "compatibility": ">=12.3.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "Telenet TV-box",
+    "nl": "Telenet TV-box",
+    "de": "Telenet TV-box",
+    "fr": "Telenet TV-box",
+    "it": "Telenet TV-box",
+    "sv": "Telenet TV-box",
+    "no": "Telenet TV-box",
+    "es": "Telenet TV-box",
+    "da": "Telenet TV-box",
+    "ru": "Telenet TV-box",
+    "pl": "Telenet TV-box",
+    "ko": "Telenet TV-box",
+    "ar": "Telenet TV-box"
+  },
+  "description": {
+    "en": "Your Telenet TV-box, part of your smart home",
+    "nl": "Je Telenet TV-box, deel van je slimme huis",
+    "de": "Deine Telenet TV-Box als Teil deines smarten Zuhauses",
+    "fr": "Votre box TV Telenet au cœur de votre maison connectée",
+    "it": "Il tuo decoder Telenet TV-box nella tua casa smart",
+    "sv": "Din Telenet TV-box som en del av ditt smarta hem",
+    "no": "Telenet TV-boksen din som en del av smarthjemmet",
+    "es": "Tu decodificador Telenet TV-box, parte de tu hogar inteligente",
+    "da": "Din Telenet TV-boks som en del af dit smarte hjem",
+    "ru": "Ваша приставка Telenet TV-box в вашем умном доме",
+    "pl": "Twój dekoder Telenet TV-box częścią inteligentnego domu",
+    "ko": "스마트홈의 일부가 된 Telenet TV-box",
+    "ar": "جهاز Telenet TV-box جزء من منزلك الذكي"
+  },
+  "category": [
+    "video"
+  ],
+  "tags": {
+    "en": [
+      "telenet",
+      "tv-box",
+      "set-top box",
+      "tv",
+      "decoder",
+      "remote",
+      "horizon"
+    ],
+    "nl": [
+      "telenet",
+      "tv-box",
+      "decoder",
+      "digicorder",
+      "tv",
+      "afstandsbediening"
+    ]
+  },
+  "permissions": [],
+  "brandColor": "#E8A200",
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Luk De Groote",
+    "email": "luk@lukdg.be"
+  },
+  "support": "https://github.com/LukDG/homey-telenet/issues",
+  "source": "https://github.com/LukDG/homey-telenet",
+  "bugs": {
+    "url": "https://github.com/LukDG/homey-telenet/issues"
+  },
+  "api": {
+    "getStatus": {
+      "method": "GET",
+      "path": "/status"
+    },
+    "setToken": {
+      "method": "POST",
+      "path": "/token"
+    },
+    "logout": {
+      "method": "POST",
+      "path": "/logout"
+    },
+    "reload": {
+      "method": "POST",
+      "path": "/reload"
+    },
+    "getLog": {
+      "method": "GET",
+      "path": "/log"
+    },
+    "clearLog": {
+      "method": "DELETE",
+      "path": "/log"
+    }
+  }
+}

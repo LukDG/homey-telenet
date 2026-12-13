@@ -1,0 +1,212 @@
+<!doctype html>
+<html>
+<head>
+  <script type="text/javascript" src="/homey.js" data-origin="settings"></script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    h2 { font-size: 1.05em; margin: 22px 0 8px; }
+    .card { border: 1px solid rgba(127,127,127,.25); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: .92em; }
+    td { padding: 3px 0; vertical-align: top; }
+    td.k { opacity: .7; width: 42%; padding-right: 8px; }
+    .pill { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: .85em; background: rgba(127,127,127,.18); }
+    .pill.connected, .pill.running { background: #2a9d4333; color: #2a9d43; }
+    .pill.error, .pill.auth_failed, .pill.offline { background: #d9302c33; color: #d9302c; }
+    .pill.standby, .pill.network_standby, .pill.connecting { background: #e6a10033; color: #b07a00; }
+    textarea { width: 100%; box-sizing: border-box; font-family: monospace; font-size: 12px; }
+    select { width: 100%; padding: 4px; }
+    #token { min-height: 70px; }
+    #log { min-height: 260px; white-space: pre; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .msg { margin-top: 6px; min-height: 1.2em; font-size: .9em; }
+    .msg.err { color: #d9302c; } .msg.ok { color: #2a9d43; }
+    .hint { opacity: .75; font-size: .88em; }
+    code { background: rgba(127,127,127,.15); padding: 1px 4px; border-radius: 4px; word-break: break-all; }
+    .tabs { display: flex; gap: 4px; margin: 8px 0 14px; padding: 3px; border-radius: 10px; background: rgba(127,127,127,.14); position: sticky; top: 0; z-index: 2; }
+    .tabs button { flex: 1; border: 0; background: transparent; color: inherit; padding: 8px 4px; border-radius: 8px; font-size: .9em; cursor: pointer; }
+    .tabs button.active { background: var(--homey-color-highlight, #00c139); color: #fff; font-weight: 600; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .panel > h2:first-child { margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <h1 class="homey-title" data-i18n="settings.title"></h1>
+
+  <div class="tabs" id="tabs">
+    <button data-tab="account" data-i18n="settings.account"></button>
+    <button data-tab="channels" data-i18n="settings.channels"></button>
+    <button data-tab="boxes" data-i18n="settings.boxes"></button>
+    <button data-tab="log" data-i18n="settings.log"></button>
+  </div>
+
+  <div class="panel" id="panel-account">
+  <div class="card">
+    <table id="account"></table>
+    <p class="hint" data-i18n="settings.token_help"></p>
+    <textarea id="token" spellcheck="false" autocomplete="off"></textarea>
+    <div class="row">
+      <button id="saveToken" class="homey-button-primary" data-i18n="settings.save_token"></button>
+      <button id="logout" class="homey-button-secondary" data-i18n="settings.logout"></button>
+    </div>
+    <div id="tokenMsg" class="msg"></div>
+  </div>
+  </div>
+
+  <div class="panel" id="panel-channels">
+  <div class="card">
+    <table>
+      <tr><td class="k" data-i18n="settings.profile"></td><td><select id="profile"></select></td></tr>
+      <tr><td class="k" data-i18n="settings.numbering"></td><td><select id="numbering">
+        <option value="favorites" data-i18n="settings.numbering_favorites"></option>
+        <option value="telenet" data-i18n="settings.numbering_telenet"></option>
+      </select></td></tr>
+    </table>
+    <p class="hint" data-i18n="settings.numbering_hint"></p>
+    <label><input type="checkbox" id="epg"> <span data-i18n="settings.epg"></span></label>
+    <p class="hint" data-i18n="settings.epg_hint"></p>
+    <div id="chanMsg" class="msg"></div>
+  </div>
+  </div>
+
+  <div class="panel" id="panel-boxes">
+  <div id="boxes"></div>
+  <div class="row"><button id="refresh" class="homey-button-secondary" data-i18n="settings.refresh"></button></div>
+  </div>
+
+  <div class="panel" id="panel-log">
+  <div class="card">
+    <label><input type="checkbox" id="debug"> <span data-i18n="settings.debug"></span></label>
+    <textarea id="log" readonly></textarea>
+    <div class="row">
+      <button id="logRefresh" class="homey-button-secondary" data-i18n="settings.refresh"></button>
+      <button id="logCopy" class="homey-button-secondary" data-i18n="settings.copy"></button>
+      <button id="logClear" class="homey-button-secondary" data-i18n="settings.clear"></button>
+    </div>
+  </div>
+  </div>
+
+<script type="text/javascript">
+  function onHomeyReady(Homey) {
+    var $ = function (id) { return document.getElementById(id); };
+    var t = function (k, o) { return Homey.__(k, o) || k; };
+    var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].innerHTML = t(nodes[i].getAttribute('data-i18n'), { key: '<code>flutter._WEB_SECURE_STORAGE_refreshToken</code>', site: '<code>www.telenet.tv</code>' });
+    }
+    var statusMap = { ONLINE_RUNNING: 'running', ONLINE_STANDBY: 'standby', OFFLINE_NETWORK_STANDBY: 'network_standby', OFFLINE: 'offline', UNKNOWN: 'unknown' };
+    var row = function (k, v) { return '<tr><td class="k">' + esc(k) + '</td><td>' + v + '</td></tr>'; };
+    var when = function (iso) { return iso ? esc(new Date(iso).toLocaleString()) : '–'; };
+
+    function render(s) {
+      var html = '';
+      html += row(t('settings.status'), '<span class="pill ' + esc(s.status) + '">' + esc(t('account.' + s.status)) + '</span>'
+        + (s.error ? ' <span class="hint">' + esc(s.error) + '</span>' : ''));
+      if (s.username) html += row(t('settings.username'), esc(s.username));
+      if (s.householdId) html += row(t('settings.household'), esc(s.householdId));
+      html += row(t('settings.token_expiry'), when(s.tokenExpiry));
+      html += row(t('settings.channels'), esc(s.channels));
+      if (s.quota) html += row(t('settings.recordings'), esc(s.quota.percent) + ' %');
+      if (s.recordings != null) html += row(t('widget.recordings'), esc(s.recordings));
+      if (s.memory && (s.memory.rss != null || s.memory.heapUsed != null)) {
+        html += row(t('settings.memory'), s.memory.rss != null ? esc(s.memory.rss) + ' MB'
+          : esc(s.memory.heapUsed) + ' MB heap + ' + esc(s.memory.external) + ' MB buffers');
+      }
+      if (s.guide) html += row(t('settings.guide'), esc(t('settings.guide_value', { count: s.guide.count, until: s.guide.until ? new Date(s.guide.until).toLocaleString() : '–' })));
+      $('account').innerHTML = html;
+
+      if (document.activeElement !== $('profile')) {
+        $('profile').innerHTML = (s.profiles || []).map(function (p) {
+          return '<option value="' + esc(p.id) + '"' + (p.id === s.profileId ? ' selected' : '') + '>' + esc(p.name)
+            + (p.favorites ? ' (' + p.favorites + ' ★)' : '') + '</option>';
+        }).join('');
+      }
+      if (document.activeElement !== $('numbering')) $('numbering').value = s.numberingSetting || 'favorites';
+      $('epg').checked = s.epgEnabled !== false;
+
+      var boxes = '';
+      (s.boxes || []).forEach(function (b) {
+        var st = statusMap[b.state] || 'unknown';
+        var h = row(t('settings.status'), '<span class="pill ' + st + '">' + esc(t('status.' + st)) + '</span>');
+        if (b.model) h += row(t('settings.model'), esc(b.model) + (b.platformType ? ' (' + esc(b.platformType) + ')' : ''));
+        if (b.sourceType) h += row(t('settings.watching'), esc(t('source.' + b.sourceType)));
+        if (b.channel) h += row(t('settings.channel'), esc((b.channelNumber ? b.channelNumber + '. ' : '') + b.channel));
+        if (b.program || b.appName) h += row(t('settings.program'), esc(b.program || b.appName) + (b.episode ? ' – ' + esc(b.episode) : ''));
+        h += row(t('settings.updated'), when(b.updatedAt));
+        boxes += '<div class="card"><b>' + esc(b.name) + '</b><table>' + h + '</table></div>';
+      });
+      $('boxes').innerHTML = boxes || '<p class="hint">' + esc(t('settings.no_boxes')) + '</p>';
+    }
+
+    function load() {
+      Homey.api('GET', '/status', null, function (err, s) { if (!err && s) render(s); });
+    }
+    function loadLog() {
+      Homey.api('GET', '/log', null, function (err, text) { if (!err) { $('log').value = text || ''; $('log').scrollTop = $('log').scrollHeight; } });
+    }
+
+    $('saveToken').addEventListener('click', function () {
+      var token = $('token').value.trim().replace(/^"+|"+$/g, '');
+      $('tokenMsg').className = 'msg';
+      $('tokenMsg').textContent = t('pair.connecting');
+      Homey.api('POST', '/token', { token: token }, function (err, s) {
+        if (err) { $('tokenMsg').className = 'msg err'; $('tokenMsg').textContent = err.message || String(err); load(); return; }
+        $('token').value = '';
+        $('tokenMsg').className = 'msg ok';
+        $('tokenMsg').textContent = t('settings.token_saved');
+        render(s);
+      });
+    });
+    $('logout').addEventListener('click', function () {
+      Homey.confirm(t('settings.logout_confirm'), 'warning', function (e, ok) {
+        if (!ok) return;
+        Homey.api('POST', '/logout', null, function (err, s) { if (!err) render(s); });
+      });
+    });
+    function reload(body) {
+      $('chanMsg').className = 'msg';
+      $('chanMsg').textContent = t('pair.connecting');
+      Homey.api('POST', '/reload', body, function (err, s) {
+        if (err) { $('chanMsg').className = 'msg err'; $('chanMsg').textContent = err.message || String(err); return; }
+        $('chanMsg').className = 'msg ok';
+        $('chanMsg').textContent = t('account.connected');
+        render(s);
+      });
+    }
+    $('profile').addEventListener('change', function () { reload({ profileId: this.value }); });
+    $('numbering').addEventListener('change', function () { reload({ numbering: this.value }); });
+    $('epg').addEventListener('change', function () { reload({ epgEnabled: this.checked }); });
+    $('refresh').addEventListener('click', load);
+    $('logRefresh').addEventListener('click', loadLog);
+    $('logClear').addEventListener('click', function () { Homey.api('DELETE', '/log', null, function () { loadLog(); }); });
+    $('logCopy').addEventListener('click', function () {
+      $('log').select();
+      try { navigator.clipboard.writeText($('log').value); } catch (e) { document.execCommand('copy'); }
+    });
+    Homey.get('debug_log', function (err, v) { $('debug').checked = !!v; });
+    $('debug').addEventListener('change', function () { Homey.set('debug_log', $('debug').checked); });
+
+    function showTab(tab) {
+      var buttons = document.querySelectorAll('#tabs button');
+      for (var b = 0; b < buttons.length; b++) buttons[b].classList.toggle('active', buttons[b].getAttribute('data-tab') === tab);
+      var panels = document.querySelectorAll('.panel');
+      for (var p = 0; p < panels.length; p++) panels[p].classList.toggle('active', panels[p].id === 'panel-' + tab);
+      try { localStorage.setItem('telenet.settings.tab', tab); } catch (e) { /* not available */ }
+      if (tab === 'log') loadLog();
+    }
+    var tabButtons = document.querySelectorAll('#tabs button');
+    for (var tb = 0; tb < tabButtons.length; tb++) {
+      tabButtons[tb].addEventListener('click', function () { showTab(this.getAttribute('data-tab')); });
+    }
+    var startTab = 'account';
+    try { startTab = localStorage.getItem('telenet.settings.tab') || 'account'; } catch (e) { /* not available */ }
+    showTab(document.getElementById('panel-' + startTab) ? startTab : 'account');
+
+    load();
+    setInterval(load, 10000);
+    Homey.ready();
+  }
+</script>
+</body>
+</html>

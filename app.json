@@ -1,0 +1,2196 @@
+{
+  "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
+  "id": "be.lukdg.telenet",
+  "version": "2026.1213.0",
+  "compatibility": ">=12.3.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "Telenet TV-box",
+    "nl": "Telenet TV-box",
+    "de": "Telenet TV-box",
+    "fr": "Telenet TV-box",
+    "it": "Telenet TV-box",
+    "sv": "Telenet TV-box",
+    "no": "Telenet TV-box",
+    "es": "Telenet TV-box",
+    "da": "Telenet TV-box",
+    "ru": "Telenet TV-box",
+    "pl": "Telenet TV-box",
+    "ko": "Telenet TV-box",
+    "ar": "Telenet TV-box"
+  },
+  "description": {
+    "en": "Your Telenet TV-box, part of your smart home",
+    "nl": "Je Telenet TV-box, deel van je slimme huis",
+    "de": "Deine Telenet TV-Box als Teil deines smarten Zuhauses",
+    "fr": "Votre box TV Telenet au cœur de votre maison connectée",
+    "it": "Il tuo decoder Telenet TV-box nella tua casa smart",
+    "sv": "Din Telenet TV-box som en del av ditt smarta hem",
+    "no": "Telenet TV-boksen din som en del av smarthjemmet",
+    "es": "Tu decodificador Telenet TV-box, parte de tu hogar inteligente",
+    "da": "Din Telenet TV-boks som en del af dit smarte hjem",
+    "ru": "Ваша приставка Telenet TV-box в вашем умном доме",
+    "pl": "Twój dekoder Telenet TV-box częścią inteligentnego domu",
+    "ko": "스마트홈의 일부가 된 Telenet TV-box",
+    "ar": "جهاز Telenet TV-box جزء من منزلك الذكي"
+  },
+  "category": [
+    "video"
+  ],
+  "tags": {
+    "en": [
+      "telenet",
+      "tv-box",
+      "set-top box",
+      "tv",
+      "decoder",
+      "remote",
+      "horizon"
+    ],
+    "nl": [
+      "telenet",
+      "tv-box",
+      "decoder",
+      "digicorder",
+      "tv",
+      "afstandsbediening"
+    ]
+  },
+  "permissions": [],
+  "brandColor": "#E8A200",
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Luk De Groote",
+    "email": "luk@lukdg.be"
+  },
+  "support": "https://github.com/LukDG/homey-telenet/issues",
+  "source": "https://github.com/LukDG/homey-telenet",
+  "bugs": {
+    "url": "https://github.com/LukDG/homey-telenet/issues"
+  },
+  "api": {
+    "getStatus": {
+      "method": "GET",
+      "path": "/status"
+    },
+    "setToken": {
+      "method": "POST",
+      "path": "/token"
+    },
+    "logout": {
+      "method": "POST",
+      "path": "/logout"
+    },
+    "reload": {
+      "method": "POST",
+      "path": "/reload"
+    },
+    "getLog": {
+      "method": "GET",
+      "path": "/log"
+    },
+    "clearLog": {
+      "method": "DELETE",
+      "path": "/log"
+    }
+  },
+  "flow": {
+    "triggers": [
+      {
+        "title": {
+          "en": "A program starts (TV guide)",
+          "nl": "Een programma begint (tv-gids)",
+          "de": "Eine Sendung beginnt (TV-Programm)",
+          "fr": "Un programme commence (guide TV)",
+          "it": "Inizia un programma (guida TV)",
+          "sv": "Ett program börjar (TV-guide)",
+          "no": "Et program starter (TV-guide)",
+          "es": "Empieza un programa (guía de TV)",
+          "da": "Et program starter (tv-guide)",
+          "ru": "Начинается передача (телегид)",
+          "pl": "Zaczyna się program (przewodnik TV)",
+          "ko": "프로그램 시작(TV 가이드)",
+          "ar": "يبدأ برنامج (دليل البرامج)"
+        },
+        "titleFormatted": {
+          "en": "[[minutes]] min before [[title]] starts on [[channel]]",
+          "nl": "[[minutes]] min voor [[title]] begint op [[channel]]",
+          "de": "[[minutes]] Min. bevor [[title]] auf [[channel]] beginnt",
+          "fr": "[[minutes]] min avant le début de [[title]] sur [[channel]]",
+          "it": "[[minutes]] min prima che inizi [[title]] su [[channel]]",
+          "sv": "[[minutes]] min innan [[title]] börjar på [[channel]]",
+          "no": "[[minutes]] min før [[title]] starter på [[channel]]",
+          "es": "[[minutes]] min antes de que empiece [[title]] en [[channel]]",
+          "da": "[[minutes]] min. før [[title]] starter på [[channel]]",
+          "ru": "За [[minutes]] мин до начала [[title]] на [[channel]]",
+          "pl": "[[minutes]] min przed rozpoczęciem [[title]] na [[channel]]",
+          "ko": "[[channel]]에서 [[title]] 시작 [[minutes]]분 전",
+          "ar": "قبل [[minutes]] دقيقة من بدء [[title]] على [[channel]]"
+        },
+        "hint": {
+          "en": "Title: part of the name is enough, not case-sensitive. Use 0 minutes to trigger at the start.",
+          "nl": "Titel: een deel van de naam volstaat, hoofdletters maken niet uit. Gebruik 0 minuten om bij de start af te gaan.",
+          "de": "Titel: ein Teil des Namens reicht, Groß-/Kleinschreibung egal. 0 Minuten löst beim Start aus.",
+          "fr": "Titre : une partie du nom suffit, sans tenir compte des majuscules. 0 minute déclenche au début.",
+          "it": "Titolo: basta una parte del nome, maiuscole indifferenti. Con 0 minuti scatta all'inizio.",
+          "sv": "Titel: en del av namnet räcker, versaler spelar ingen roll. 0 minuter utlöser vid start.",
+          "no": "Tittel: en del av navnet holder, store/små bokstaver spiller ingen rolle. 0 minutter utløser ved start.",
+          "es": "Título: basta con parte del nombre, sin distinguir mayúsculas. Con 0 minutos se activa al empezar.",
+          "da": "Titel: en del af navnet er nok, store/små bogstaver er ligegyldige. 0 minutter udløser ved start.",
+          "ru": "Название: достаточно части, регистр не важен. 0 минут — срабатывание в начале.",
+          "pl": "Tytuł: wystarczy część nazwy, wielkość liter bez znaczenia. 0 minut wyzwala na początku.",
+          "ko": "제목: 이름 일부만 입력해도 되며 대소문자는 구분하지 않습니다. 0분이면 시작할 때 실행됩니다.",
+          "ar": "العنوان: يكفي جزء من الاسم ولا يهم حجم الأحرف. 0 دقيقة يعني التشغيل عند البدء."
+        },
+        "args": [
+          {
+            "type": "number",
+            "name": "minutes",
+            "min": 0,
+            "max": 120,
+            "step": 1,
+            "placeholder": {
+              "en": "Minutes",
+              "nl": "Minuten",
+              "de": "Minuten",
+              "fr": "Minutes",
+              "it": "Minuti",
+              "sv": "Minuter",
+              "no": "Minutter",
+              "es": "Minutos",
+              "da": "Minutter",
+              "ru": "Минуты",
+              "pl": "Minuty",
+              "ko": "분",
+              "ar": "الدقائق"
+            }
+          },
+          {
+            "type": "text",
+            "name": "title",
+            "placeholder": {
+              "en": "Title",
+              "nl": "Titel",
+              "de": "Titel",
+              "fr": "Titre",
+              "it": "Titolo",
+              "sv": "Titel",
+              "no": "Tittel",
+              "es": "Título",
+              "da": "Titel",
+              "ru": "Название",
+              "pl": "Tytuł",
+              "ko": "제목",
+              "ar": "العنوان"
+            }
+          },
+          {
+            "type": "autocomplete",
+            "name": "channel",
+            "placeholder": {
+              "en": "Channel",
+              "nl": "Zender",
+              "de": "Sender",
+              "fr": "Chaîne",
+              "it": "Canale",
+              "sv": "Kanal",
+              "no": "Kanal",
+              "es": "Canal",
+              "da": "Kanal",
+              "ru": "Канал",
+              "pl": "Kanał",
+              "ko": "채널",
+              "ar": "القناة"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "title",
+            "type": "string",
+            "title": {
+              "en": "Title",
+              "nl": "Titel",
+              "de": "Titel",
+              "fr": "Titre",
+              "it": "Titolo",
+              "sv": "Titel",
+              "no": "Tittel",
+              "es": "Título",
+              "da": "Titel",
+              "ru": "Название",
+              "pl": "Tytuł",
+              "ko": "제목",
+              "ar": "العنوان"
+            },
+            "example": "Het Journaal"
+          },
+          {
+            "name": "episode",
+            "type": "string",
+            "title": {
+              "en": "Episode",
+              "nl": "Aflevering",
+              "de": "Folge",
+              "fr": "Épisode",
+              "it": "Episodio",
+              "sv": "Avsnitt",
+              "no": "Episode",
+              "es": "Episodio",
+              "da": "Afsnit",
+              "ru": "Эпизод",
+              "pl": "Odcinek",
+              "ko": "에피소드",
+              "ar": "الحلقة"
+            },
+            "example": "Aflevering 3"
+          },
+          {
+            "name": "channel",
+            "type": "string",
+            "title": {
+              "en": "Channel",
+              "nl": "Zender",
+              "de": "Sender",
+              "fr": "Chaîne",
+              "it": "Canale",
+              "sv": "Kanal",
+              "no": "Kanal",
+              "es": "Canal",
+              "da": "Kanal",
+              "ru": "Канал",
+              "pl": "Kanał",
+              "ko": "채널",
+              "ar": "القناة"
+            },
+            "example": "VRT 1"
+          },
+          {
+            "name": "number",
+            "type": "number",
+            "title": {
+              "en": "Channel number",
+              "nl": "Zendernummer",
+              "de": "Sendernummer",
+              "fr": "Numéro de chaîne",
+              "it": "Numero canale",
+              "sv": "Kanalnummer",
+              "no": "Kanalnummer",
+              "es": "Número de canal",
+              "da": "Kanalnummer",
+              "ru": "Номер канала",
+              "pl": "Numer kanału",
+              "ko": "채널 번호",
+              "ar": "رقم القناة"
+            },
+            "example": 1
+          },
+          {
+            "name": "start",
+            "type": "string",
+            "title": {
+              "en": "Start time",
+              "nl": "Beginuur",
+              "de": "Beginn",
+              "fr": "Heure de début",
+              "it": "Ora di inizio",
+              "sv": "Starttid",
+              "no": "Starttid",
+              "es": "Hora de inicio",
+              "da": "Starttid",
+              "ru": "Время начала",
+              "pl": "Godzina rozpoczęcia",
+              "ko": "시작 시간",
+              "ar": "وقت البدء"
+            },
+            "example": "19:00"
+          }
+        ],
+        "id": "guide_program_starts"
+      },
+      {
+        "id": "channel_changed",
+        "title": {
+          "en": "The channel changed",
+          "nl": "De zender veranderde",
+          "de": "Der Sender hat sich geändert",
+          "fr": "La chaîne a changé",
+          "it": "Il canale è cambiato",
+          "sv": "Kanalen ändrades",
+          "no": "Kanalen ble endret",
+          "es": "El canal cambió",
+          "da": "Kanalen blev skiftet",
+          "ru": "Канал изменился",
+          "pl": "Kanał się zmienił",
+          "ko": "채널이 변경됨",
+          "ar": "تغيّرت القناة"
+        },
+        "tokens": [
+          {
+            "name": "channel",
+            "type": "string",
+            "title": {
+              "en": "Channel",
+              "nl": "Zender",
+              "de": "Sender",
+              "fr": "Chaîne",
+              "it": "Canale",
+              "sv": "Kanal",
+              "no": "Kanal",
+              "es": "Canal",
+              "da": "Kanal",
+              "ru": "Канал",
+              "pl": "Kanał",
+              "ko": "채널",
+              "ar": "القناة"
+            },
+            "example": "VRT 1"
+          },
+          {
+            "name": "number",
+            "type": "number",
+            "title": {
+              "en": "Channel number",
+              "nl": "Zendernummer",
+              "de": "Sendernummer",
+              "fr": "Numéro de chaîne",
+              "it": "Numero canale",
+              "sv": "Kanalnummer",
+              "no": "Kanalnummer",
+              "es": "Número de canal",
+              "da": "Kanalnummer",
+              "ru": "Номер канала",
+              "pl": "Numer kanału",
+              "ko": "채널 번호",
+              "ar": "رقم القناة"
+            },
+            "example": 1
+          },
+          {
+            "name": "program",
+            "type": "string",
+            "title": {
+              "en": "Program",
+              "nl": "Programma",
+              "de": "Sendung",
+              "fr": "Programme",
+              "it": "Programma",
+              "sv": "Program",
+              "no": "Program",
+              "es": "Programa",
+              "da": "Program",
+              "ru": "Передача",
+              "pl": "Program",
+              "ko": "프로그램",
+              "ar": "البرنامج"
+            },
+            "example": "Het Journaal"
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=tvbox"
+          }
+        ]
+      },
+      {
+        "id": "program_changed",
+        "title": {
+          "en": "A new program started",
+          "nl": "Een nieuw programma begon",
+          "de": "Eine neue Sendung hat begonnen",
+          "fr": "Un nouveau programme a commencé",
+          "it": "È iniziato un nuovo programma",
+          "sv": "Ett nytt program började",
+          "no": "Et nytt program startet",
+          "es": "Empezó un programa nuevo",
+          "da": "Et nyt program begyndte",
+          "ru": "Началась новая передача",
+          "pl": "Rozpoczął się nowy program",
+          "ko": "새 프로그램이 시작됨",
+          "ar": "بدأ برنامج جديد"
+        },
+        "tokens": [
+          {
+            "name": "program",
+            "type": "string",
+            "title": {
+              "en": "Program",
+              "nl": "Programma",
+              "de": "Sendung",
+              "fr": "Programme",
+              "it": "Programma",
+              "sv": "Program",
+              "no": "Program",
+              "es": "Programa",
+              "da": "Program",
+              "ru": "Передача",
+              "pl": "Program",
+              "ko": "프로그램",
+              "ar": "البرنامج"
+            },
+            "example": "Het Journaal"
+          },
+          {
+            "name": "episode",
+            "type": "string",
+            "title": {
+              "en": "Episode",
+              "nl": "Aflevering",
+              "de": "Folge",
+              "fr": "Épisode",
+              "it": "Episodio",
+              "sv": "Avsnitt",
+              "no": "Episode",
+              "es": "Episodio",
+              "da": "Afsnit",
+              "ru": "Эпизод",
+              "pl": "Odcinek",
+              "ko": "에피소드",
+              "ar": "الحلقة"
+            },
+            "example": "Aflevering 3"
+          },
+          {
+            "name": "channel",
+            "type": "string",
+            "title": {
+              "en": "Channel",
+              "nl": "Zender",
+              "de": "Sender",
+              "fr": "Chaîne",
+              "it": "Canale",
+              "sv": "Kanal",
+              "no": "Kanal",
+              "es": "Canal",
+              "da": "Kanal",
+              "ru": "Канал",
+              "pl": "Kanał",
+              "ko": "채널",
+              "ar": "القناة"
+            },
+            "example": "VRT 1"
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=tvbox"
+          }
+        ]
+      },
+      {
+        "id": "app_opened",
+        "title": {
+          "en": "An app was opened",
+          "nl": "Er werd een app geopend",
+          "de": "Eine App wurde geöffnet",
+          "fr": "Une application a été ouverte",
+          "it": "È stata aperta un'app",
+          "sv": "En app öppnades",
+          "no": "En app ble åpnet",
+          "es": "Se abrió una aplicación",
+          "da": "En app blev åbnet",
+          "ru": "Открыто приложение",
+          "pl": "Otwarto aplikację",
+          "ko": "앱이 열림",
+          "ar": "تم فتح تطبيق"
+        },
+        "tokens": [
+          {
+            "name": "app",
+            "type": "string",
+            "title": {
+              "en": "App",
+              "nl": "App",
+              "de": "App",
+              "fr": "Application",
+              "it": "App",
+              "sv": "App",
+              "no": "App",
+              "es": "Aplicación",
+              "da": "App",
+              "ru": "Приложение",
+              "pl": "Aplikacja",
+              "ko": "앱",
+              "ar": "تطبيق"
+            },
+            "example": "Netflix"
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=tvbox"
+          }
+        ]
+      },
+      {
+        "id": "status_changed",
+        "title": {
+          "en": "The status changed",
+          "nl": "De status veranderde",
+          "de": "Der Status hat sich geändert",
+          "fr": "Le statut a changé",
+          "it": "Lo stato è cambiato",
+          "sv": "Statusen ändrades",
+          "no": "Statusen ble endret",
+          "es": "El estado cambió",
+          "da": "Status blev ændret",
+          "ru": "Статус изменился",
+          "pl": "Stan się zmienił",
+          "ko": "상태가 변경됨",
+          "ar": "تغيّرت الحالة"
+        },
+        "tokens": [
+          {
+            "name": "status",
+            "type": "string",
+            "title": {
+              "en": "Status",
+              "nl": "Status",
+              "de": "Status",
+              "fr": "Statut",
+              "it": "Stato",
+              "sv": "Status",
+              "no": "Status",
+              "es": "Estado",
+              "da": "Status",
+              "ru": "Статус",
+              "pl": "Stan",
+              "ko": "상태",
+              "ar": "الحالة"
+            },
+            "example": "Standby"
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=tvbox"
+          }
+        ]
+      },
+      {
+        "id": "came_online",
+        "title": {
+          "en": "The TV-box came online",
+          "nl": "De TV-box kwam online",
+          "de": "Die TV-Box ist online gegangen",
+          "fr": "La box TV s'est connectée",
+          "it": "Il TV-box è tornato online",
+          "sv": "TV-boxen kom online",
+          "no": "TV-boksen ble tilkoblet",
+          "es": "El decodificador se conectó",
+          "da": "TV-boksen kom online",
+          "ru": "Приставка появилась в сети",
+          "pl": "Dekoder jest online",
+          "ko": "TV-box가 온라인 상태가 됨",
+          "ar": "أصبح جهاز التلفاز متصلًا"
+        },
+        "hint": {
+          "en": "Online means on or in standby. A box in eco standby counts as offline.",
+          "nl": "Online betekent aan of in stand-by. Een box in eco-stand-by telt als offline.",
+          "de": "Online heißt eingeschaltet oder im Standby. Eine Box im Öko-Standby gilt als offline.",
+          "fr": "En ligne signifie allumée ou en veille. Une box en veille éco compte comme hors ligne.",
+          "it": "Online significa acceso o in standby. Un box in standby eco conta come offline.",
+          "sv": "Online betyder på eller i viloläge. En box i eko-viloläge räknas som offline.",
+          "no": "Tilkoblet betyr på eller i hvilemodus. En boks i øko-hvilemodus regnes som frakoblet.",
+          "es": "Conectado significa encendido o en espera. Un decodificador en espera eco cuenta como desconectado.",
+          "da": "Online betyder tændt eller i standby. En boks i øko-standby tæller som offline.",
+          "ru": "В сети — значит включена или в режиме ожидания. Приставка в эко-ожидании считается не в сети.",
+          "pl": "Online oznacza włączony lub w czuwaniu. Dekoder w czuwaniu eko liczy się jako offline.",
+          "ko": "온라인은 켜짐 또는 대기 상태를 뜻합니다. 절전 대기 중인 박스는 오프라인으로 간주됩니다.",
+          "ar": "متصل يعني قيد التشغيل أو في وضع الاستعداد. يُعدّ الجهاز في وضع الاستعداد الاقتصادي غير متصل."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=tvbox"
+          }
+        ]
+      },
+      {
+        "id": "went_offline",
+        "title": {
+          "en": "The TV-box went offline",
+          "nl": "De TV-box ging offline",
+          "de": "Die TV-Box ist offline gegangen",
+          "fr": "La box TV s'est déconnectée",
+          "it": "Il TV-box è andato offline",
+          "sv": "TV-boxen gick offline",
+          "no": "TV-boksen ble frakoblet",
+          "es": "El decodificador se desconectó",
+          "da": "TV-boksen gik offline",
+          "ru": "Приставка вышла из сети",
+          "pl": "Dekoder przeszedł w tryb offline",
+          "ko": "TV-box가 오프라인 상태가 됨",
+          "ar": "أصبح جهاز التلفاز غير متصل"
+        },
+        "hint": {
+          "en": "Online means on or in standby. A box in eco standby counts as offline.",
+          "nl": "Online betekent aan of in stand-by. Een box in eco-stand-by telt als offline.",
+          "de": "Online heißt eingeschaltet oder im Standby. Eine Box im Öko-Standby gilt als offline.",
+          "fr": "En ligne signifie allumée ou en veille. Une box en veille éco compte comme hors ligne.",
+          "it": "Online significa acceso o in standby. Un box in standby eco conta come offline.",
+          "sv": "Online betyder på eller i viloläge. En box i eko-viloläge räknas som offline.",
+          "no": "Tilkoblet betyr på eller i hvilemodus. En boks i øko-hvilemodus regnes som frakoblet.",
+          "es": "Conectado significa encendido o en espera. Un decodificador en espera eco cuenta como desconectado.",
+          "da": "Online betyder tændt eller i standby. En boks i øko-standby tæller som offline.",
+          "ru": "В сети — значит включена или в режиме ожидания. Приставка в эко-ожидании считается не в сети.",
+          "pl": "Online oznacza włączony lub w czuwaniu. Dekoder w czuwaniu eko liczy się jako offline.",
+          "ko": "온라인은 켜짐 또는 대기 상태를 뜻합니다. 절전 대기 중인 박스는 오프라인으로 간주됩니다.",
+          "ar": "متصل يعني قيد التشغيل أو في وضع الاستعداد. يُعدّ الجهاز في وضع الاستعداد الاقتصادي غير متصل."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=tvbox"
+          }
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "title": {
+          "en": "A program is on now (TV guide)",
+          "nl": "Er speelt nu een programma (tv-gids)",
+          "de": "Eine Sendung läuft gerade (TV-Programm)",
+          "fr": "Un programme passe maintenant (guide TV)",
+          "it": "Un programma è in onda ora (guida TV)",
+          "sv": "Ett program visas nu (TV-guide)",
+          "no": "Et program går nå (TV-guide)",
+          "es": "Se emite ahora un programa (guía de TV)",
+          "da": "Et program kører nu (tv-guide)",
+          "ru": "Сейчас идёт передача (телегид)",
+          "pl": "Teraz leci program (przewodnik TV)",
+          "ko": "지금 방송 중인 프로그램(TV 가이드)",
+          "ar": "برنامج يُعرض الآن (دليل البرامج)"
+        },
+        "titleFormatted": {
+          "en": "[[title]] !{{is|is not}} on [[channel]] now",
+          "nl": "[[title]] !{{speelt|speelt niet}} nu op [[channel]]",
+          "de": "[[title]] !{{läuft|läuft nicht}} gerade auf [[channel]]",
+          "fr": "[[title]] !{{passe|ne passe pas}} maintenant sur [[channel]]",
+          "it": "[[title]] !{{è|non è}} in onda ora su [[channel]]",
+          "sv": "[[title]] !{{visas|visas inte}} nu på [[channel]]",
+          "no": "[[title]] !{{går|går ikke}} nå på [[channel]]",
+          "es": "[[title]] !{{se emite|no se emite}} ahora en [[channel]]",
+          "da": "[[title]] !{{kører|kører ikke}} nu på [[channel]]",
+          "ru": "[[title]] сейчас !{{идёт|не идёт}} на [[channel]]",
+          "pl": "[[title]] !{{leci|nie leci}} teraz na [[channel]]",
+          "ko": "[[channel]]에서 지금 [[title]] 방송 !{{중|중 아님}}",
+          "ar": "[[title]] !{{يُعرض|لا يُعرض}} الآن على [[channel]]"
+        },
+        "args": [
+          {
+            "type": "text",
+            "name": "title",
+            "placeholder": {
+              "en": "Title",
+              "nl": "Titel",
+              "de": "Titel",
+              "fr": "Titre",
+              "it": "Titolo",
+              "sv": "Titel",
+              "no": "Tittel",
+              "es": "Título",
+              "da": "Titel",
+              "ru": "Название",
+              "pl": "Tytuł",
+              "ko": "제목",
+              "ar": "العنوان"
+            }
+          },
+          {
+            "type": "autocomplete",
+            "name": "channel",
+            "placeholder": {
+              "en": "Channel",
+              "nl": "Zender",
+              "de": "Sender",
+              "fr": "Chaîne",
+              "it": "Canale",
+              "sv": "Kanal",
+              "no": "Kanal",
+              "es": "Canal",
+              "da": "Kanal",
+              "ru": "Канал",
+              "pl": "Kanał",
+              "ko": "채널",
+              "ar": "القناة"
+            }
+          }
+        ],
+        "id": "guide_is_on"
+      },
+      {
+        "id": "watching_channel",
+        "title": {
+          "en": "Is watching a channel",
+          "nl": "Kijkt naar een zender",
+          "de": "Zeigt einen Sender",
+          "fr": "Affiche une chaîne",
+          "it": "Sta guardando un canale",
+          "sv": "Visar en kanal",
+          "no": "Viser en kanal",
+          "es": "Está viendo un canal",
+          "da": "Viser en kanal",
+          "ru": "Показывает канал",
+          "pl": "Pokazuje kanał",
+          "ko": "채널 시청 중",
+          "ar": "يعرض قناة"
+        },
+        "titleFormatted": {
+          "en": "!{{Is|Is not}} watching [[channel]]",
+          "nl": "!{{Kijkt|Kijkt niet}} naar [[channel]]",
+          "de": "!{{Zeigt|Zeigt nicht}} [[channel]]",
+          "fr": "!{{Affiche|N'affiche pas}} [[channel]]",
+          "it": "!{{Sta|Non sta}} guardando [[channel]]",
+          "sv": "!{{Visar|Visar inte}} [[channel]]",
+          "no": "!{{Viser|Viser ikke}} [[channel]]",
+          "es": "!{{Está|No está}} viendo [[channel]]",
+          "da": "!{{Viser|Viser ikke}} [[channel]]",
+          "ru": "!{{Показывает|Не показывает}} [[channel]]",
+          "pl": "!{{Pokazuje|Nie pokazuje}} [[channel]]",
+          "ko": "[[channel]] 시청 !{{중|중이 아님}}",
+          "ar": "!{{يعرض|لا يعرض}} [[channel]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=tvbox"
+          },
+          {
+            "type": "autocomplete",
+            "name": "channel",
+            "placeholder": {
+              "en": "Channel",
+              "nl": "Zender",
+              "de": "Sender",
+              "fr": "Chaîne",
+              "it": "Canale",
+              "sv": "Kanal",
+              "no": "Kanal",
+              "es": "Canal",
+              "da": "Kanal",
+              "ru": "Канал",
+              "pl": "Kanał",
+              "ko": "채널",
+              "ar": "القناة"
+            }
+          }
+        ]
+      },
+      {
+        "id": "status_is",
+        "title": {
+          "en": "Status is",
+          "nl": "Status is",
+          "de": "Status ist",
+          "fr": "Le statut est",
+          "it": "Lo stato è",
+          "sv": "Status är",
+          "no": "Status er",
+          "es": "El estado es",
+          "da": "Status er",
+          "ru": "Статус равен",
+          "pl": "Stan to",
+          "ko": "상태",
+          "ar": "الحالة هي"
+        },
+        "titleFormatted": {
+          "en": "Status !{{is|is not}} [[status]]",
+          "nl": "Status !{{is|is niet}} [[status]]",
+          "de": "Status !{{ist|ist nicht}} [[status]]",
+          "fr": "Le statut !{{est|n'est pas}} [[status]]",
+          "it": "Lo stato !{{è|non è}} [[status]]",
+          "sv": "Status !{{är|är inte}} [[status]]",
+          "no": "Status !{{er|er ikke}} [[status]]",
+          "es": "El estado !{{es|no es}} [[status]]",
+          "da": "Status !{{er|er ikke}} [[status]]",
+          "ru": "Статус !{{равен|не равен}} [[status]]",
+          "pl": "Stan !{{to|to nie}} [[status]]",
+          "ko": "상태가 [[status]] !{{임|이 아님}}",
+          "ar": "الحالة !{{هي|ليست}} [[status]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=tvbox"
+          },
+          {
+            "type": "dropdown",
+            "name": "status",
+            "values": [
+              {
+                "id": "running",
+                "label": {
+                  "en": "On",
+                  "nl": "Aan",
+                  "de": "Ein",
+                  "fr": "Allumée",
+                  "it": "Accesa",
+                  "sv": "På",
+                  "no": "På",
+                  "es": "Encendido",
+                  "da": "Tændt",
+                  "ru": "Включена",
+                  "pl": "Włączony",
+                  "ko": "켜짐",
+                  "ar": "قيد التشغيل"
+                }
+              },
+              {
+                "id": "standby",
+                "label": {
+                  "en": "Standby",
+                  "nl": "Stand-by",
+                  "de": "Standby",
+                  "fr": "Veille",
+                  "it": "Standby",
+                  "sv": "Viloläge",
+                  "no": "Hvilemodus",
+                  "es": "En espera",
+                  "da": "Standby",
+                  "ru": "Ожидание",
+                  "pl": "Czuwanie",
+                  "ko": "대기",
+                  "ar": "وضع الاستعداد"
+                }
+              },
+              {
+                "id": "network_standby",
+                "label": {
+                  "en": "Eco standby",
+                  "nl": "Eco-stand-by",
+                  "de": "Öko-Standby",
+                  "fr": "Veille éco",
+                  "it": "Standby eco",
+                  "sv": "Eko-viloläge",
+                  "no": "Øko-hvilemodus",
+                  "es": "Espera eco",
+                  "da": "Øko-standby",
+                  "ru": "Эко-ожидание",
+                  "pl": "Czuwanie eko",
+                  "ko": "절전 대기",
+                  "ar": "استعداد اقتصادي"
+                }
+              },
+              {
+                "id": "offline",
+                "label": {
+                  "en": "Offline",
+                  "nl": "Offline",
+                  "de": "Offline",
+                  "fr": "Hors ligne",
+                  "it": "Offline",
+                  "sv": "Offline",
+                  "no": "Frakoblet",
+                  "es": "Desconectado",
+                  "da": "Offline",
+                  "ru": "Не в сети",
+                  "pl": "Offline",
+                  "ko": "오프라인",
+                  "ar": "غير متصل"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "app_is_open",
+        "title": {
+          "en": "An app is open",
+          "nl": "Er is een app open",
+          "de": "Eine App ist geöffnet",
+          "fr": "Une application est ouverte",
+          "it": "Un'app è aperta",
+          "sv": "En app är öppen",
+          "no": "En app er åpen",
+          "es": "Una aplicación está abierta",
+          "da": "En app er åben",
+          "ru": "Приложение открыто",
+          "pl": "Aplikacja jest otwarta",
+          "ko": "앱이 열려 있음",
+          "ar": "التطبيق مفتوح"
+        },
+        "titleFormatted": {
+          "en": "An app !{{is|is not}} open",
+          "nl": "Er !{{is een|is geen}} app open",
+          "de": "Eine App !{{ist|ist nicht}} geöffnet",
+          "fr": "Une application !{{est|n'est pas}} ouverte",
+          "it": "Un'app !{{è|non è}} aperta",
+          "sv": "En app !{{är|är inte}} öppen",
+          "no": "En app !{{er|er ikke}} åpen",
+          "es": "Una aplicación !{{está|no está}} abierta",
+          "da": "En app !{{er|er ikke}} åben",
+          "ru": "Приложение !{{открыто|не открыто}}",
+          "pl": "Aplikacja !{{jest|nie jest}} otwarta",
+          "ko": "앱이 !{{열려 있음|열려 있지 않음}}",
+          "ar": "التطبيق !{{مفتوح|غير مفتوح}}"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=tvbox"
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "id": "set_channel",
+        "title": {
+          "en": "Switch to a channel",
+          "nl": "Schakel naar een zender",
+          "de": "Auf einen Sender umschalten",
+          "fr": "Passer sur une chaîne",
+          "it": "Passa a un canale",
+          "sv": "Byt till en kanal",
+          "no": "Bytt til en kanal",
+          "es": "Cambiar a un canal",
+          "da": "Skift til en kanal",
+          "ru": "Переключить на канал",
+          "pl": "Przełącz na kanał",
+          "ko": "채널로 전환",
+          "ar": "التبديل إلى قناة"
+        },
+        "titleFormatted": {
+          "en": "Switch to [[channel]]",
+          "nl": "Schakel naar [[channel]]",
+          "de": "Auf [[channel]] umschalten",
+          "fr": "Passer sur [[channel]]",
+          "it": "Passa a [[channel]]",
+          "sv": "Byt till [[channel]]",
+          "no": "Bytt til [[channel]]",
+          "es": "Cambiar a [[channel]]",
+          "da": "Skift til [[channel]]",
+          "ru": "Переключить на [[channel]]",
+          "pl": "Przełącz na [[channel]]",
+          "ko": "[[channel]](으)로 전환",
+          "ar": "التبديل إلى [[channel]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=tvbox"
+          },
+          {
+            "type": "autocomplete",
+            "name": "channel",
+            "placeholder": {
+              "en": "Channel",
+              "nl": "Zender",
+              "de": "Sender",
+              "fr": "Chaîne",
+              "it": "Canale",
+              "sv": "Kanal",
+              "no": "Kanal",
+              "es": "Canal",
+              "da": "Kanal",
+              "ru": "Канал",
+              "pl": "Kanał",
+              "ko": "채널",
+              "ar": "القناة"
+            }
+          }
+        ]
+      },
+      {
+        "id": "set_channel_number",
+        "title": {
+          "en": "Switch to a channel number",
+          "nl": "Schakel naar een zendernummer",
+          "de": "Auf eine Sendernummer umschalten",
+          "fr": "Passer sur un numéro de chaîne",
+          "it": "Passa a un numero di canale",
+          "sv": "Byt till ett kanalnummer",
+          "no": "Bytt til et kanalnummer",
+          "es": "Cambiar a un número de canal",
+          "da": "Skift til et kanalnummer",
+          "ru": "Переключить на номер канала",
+          "pl": "Przełącz na numer kanału",
+          "ko": "채널 번호로 전환",
+          "ar": "التبديل إلى رقم قناة"
+        },
+        "titleFormatted": {
+          "en": "Switch to channel number [[number]]",
+          "nl": "Schakel naar zendernummer [[number]]",
+          "de": "Auf Sendernummer [[number]] umschalten",
+          "fr": "Passer sur la chaîne numéro [[number]]",
+          "it": "Passa al canale numero [[number]]",
+          "sv": "Byt till kanalnummer [[number]]",
+          "no": "Bytt til kanalnummer [[number]]",
+          "es": "Cambiar al canal número [[number]]",
+          "da": "Skift til kanalnummer [[number]]",
+          "ru": "Переключить на канал номер [[number]]",
+          "pl": "Przełącz na kanał numer [[number]]",
+          "ko": "채널 번호 [[number]](으)로 전환",
+          "ar": "التبديل إلى القناة رقم [[number]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=tvbox"
+          },
+          {
+            "type": "number",
+            "name": "number",
+            "min": 1,
+            "max": 9999,
+            "step": 1,
+            "placeholder": {
+              "en": "Channel number",
+              "nl": "Zendernummer",
+              "de": "Sendernummer",
+              "fr": "Numéro de chaîne",
+              "it": "Numero canale",
+              "sv": "Kanalnummer",
+              "no": "Kanalnummer",
+              "es": "Número de canal",
+              "da": "Kanalnummer",
+              "ru": "Номер канала",
+              "pl": "Numer kanału",
+              "ko": "채널 번호",
+              "ar": "رقم القناة"
+            }
+          }
+        ]
+      },
+      {
+        "id": "switch_to_program",
+        "title": {
+          "en": "Switch to the channel showing a program",
+          "nl": "Schakel naar de zender waar een programma speelt",
+          "de": "Auf den Sender mit einer Sendung umschalten",
+          "fr": "Passer sur la chaîne qui diffuse un programme",
+          "it": "Passa al canale che trasmette un programma",
+          "sv": "Byt till kanalen som visar ett program",
+          "no": "Bytt til kanalen som viser et program",
+          "es": "Cambiar al canal que emite un programa",
+          "da": "Skift til kanalen, der viser et program",
+          "ru": "Переключить на канал с передачей",
+          "pl": "Przełącz na kanał z programem",
+          "ko": "프로그램 방송 채널로 전환",
+          "ar": "التبديل إلى القناة التي تعرض برنامجًا"
+        },
+        "titleFormatted": {
+          "en": "Switch to the channel where [[title]] is on now",
+          "nl": "Schakel naar de zender waar [[title]] nu speelt",
+          "de": "Auf den Sender umschalten, auf dem [[title]] gerade läuft",
+          "fr": "Passer sur la chaîne où [[title]] passe maintenant",
+          "it": "Passa al canale dove ora va in onda [[title]]",
+          "sv": "Byt till kanalen där [[title]] visas nu",
+          "no": "Bytt til kanalen der [[title]] går nå",
+          "es": "Cambiar al canal donde se emite ahora [[title]]",
+          "da": "Skift til kanalen, hvor [[title]] kører nu",
+          "ru": "Переключить на канал, где сейчас идёт [[title]]",
+          "pl": "Przełącz na kanał, na którym leci teraz [[title]]",
+          "ko": "지금 [[title]]을(를) 방송하는 채널로 전환",
+          "ar": "التبديل إلى القناة التي تعرض [[title]] الآن"
+        },
+        "hint": {
+          "en": "Searches the TV guide; with several matches the lowest channel number wins.",
+          "nl": "Zoekt in de tv-gids; bij meerdere treffers wint het laagste zendernummer.",
+          "de": "Sucht im TV-Programm; bei mehreren Treffern gewinnt die niedrigste Sendernummer.",
+          "fr": "Cherche dans le guide TV ; s'il y a plusieurs résultats, le plus petit numéro de chaîne l'emporte.",
+          "it": "Cerca nella guida TV; con più risultati vince il numero di canale più basso.",
+          "sv": "Söker i TV-guiden; vid flera träffar vinner lägsta kanalnummer.",
+          "no": "Søker i TV-guiden; ved flere treff vinner laveste kanalnummer.",
+          "es": "Busca en la guía de TV; si hay varias coincidencias, gana el número de canal más bajo.",
+          "da": "Søger i tv-guiden; ved flere hits vinder det laveste kanalnummer.",
+          "ru": "Ищет в телегиде; при нескольких совпадениях выбирается наименьший номер канала.",
+          "pl": "Przeszukuje przewodnik TV; przy kilku wynikach wygrywa najniższy numer kanału.",
+          "ko": "TV 가이드에서 검색하며, 여러 개가 일치하면 가장 낮은 채널 번호가 선택됩니다.",
+          "ar": "يبحث في دليل البرامج؛ وعند وجود عدة نتائج تُختار القناة ذات الرقم الأصغر."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=tvbox"
+          },
+          {
+            "type": "text",
+            "name": "title",
+            "placeholder": {
+              "en": "Title",
+              "nl": "Titel",
+              "de": "Titel",
+              "fr": "Titre",
+              "it": "Titolo",
+              "sv": "Titel",
+              "no": "Tittel",
+              "es": "Título",
+              "da": "Titel",
+              "ru": "Название",
+              "pl": "Tytuł",
+              "ko": "제목",
+              "ar": "العنوان"
+            }
+          }
+        ]
+      },
+      {
+        "id": "play_recording",
+        "title": {
+          "en": "Play a recording",
+          "nl": "Speel een opname af",
+          "de": "Eine Aufnahme abspielen",
+          "fr": "Lire un enregistrement",
+          "it": "Riproduci una registrazione",
+          "sv": "Spela upp en inspelning",
+          "no": "Spill av et opptak",
+          "es": "Reproducir una grabación",
+          "da": "Afspil en optagelse",
+          "ru": "Воспроизвести запись",
+          "pl": "Odtwórz nagranie",
+          "ko": "녹화 재생",
+          "ar": "تشغيل تسجيل"
+        },
+        "titleFormatted": {
+          "en": "Play recording [[recording]]",
+          "nl": "Speel opname [[recording]] af",
+          "de": "Aufnahme [[recording]] abspielen",
+          "fr": "Lire l'enregistrement [[recording]]",
+          "it": "Riproduci la registrazione [[recording]]",
+          "sv": "Spela upp inspelningen [[recording]]",
+          "no": "Spill av opptaket [[recording]]",
+          "es": "Reproducir la grabación [[recording]]",
+          "da": "Afspil optagelsen [[recording]]",
+          "ru": "Воспроизвести запись [[recording]]",
+          "pl": "Odtwórz nagranie [[recording]]",
+          "ko": "[[recording]] 녹화 재생",
+          "ar": "تشغيل التسجيل [[recording]]"
+        },
+        "hint": {
+          "en": "For a series, the newest episode is played.",
+          "nl": "Bij een reeks wordt de nieuwste aflevering afgespeeld.",
+          "de": "Bei einer Serie wird die neueste Folge abgespielt.",
+          "fr": "Pour une série, le dernier épisode est lu.",
+          "it": "Per una serie viene riprodotto l'episodio più recente.",
+          "sv": "För en serie spelas det senaste avsnittet.",
+          "no": "For en serie spilles den nyeste episoden.",
+          "es": "En una serie se reproduce el episodio más reciente.",
+          "da": "For en serie afspilles det nyeste afsnit.",
+          "ru": "Для сериала воспроизводится последний эпизод.",
+          "pl": "W przypadku serialu odtwarzany jest najnowszy odcinek.",
+          "ko": "시리즈는 최신 에피소드를 재생합니다.",
+          "ar": "في المسلسلات تُشغَّل أحدث حلقة."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=tvbox"
+          },
+          {
+            "type": "autocomplete",
+            "name": "recording",
+            "placeholder": {
+              "en": "Recording",
+              "nl": "Opname",
+              "de": "Aufnahme",
+              "fr": "Enregistrement",
+              "it": "Registrazione",
+              "sv": "Inspelning",
+              "no": "Opptak",
+              "es": "Grabación",
+              "da": "Optagelse",
+              "ru": "Запись",
+              "pl": "Nagranie",
+              "ko": "녹화",
+              "ar": "التسجيل"
+            }
+          }
+        ]
+      },
+      {
+        "id": "send_key",
+        "title": {
+          "en": "Press a remote key",
+          "nl": "Druk op een toets van de afstandsbediening",
+          "de": "Eine Fernbedienungstaste drücken",
+          "fr": "Appuyer sur une touche de la télécommande",
+          "it": "Premi un tasto del telecomando",
+          "sv": "Tryck på en fjärrkontrollknapp",
+          "no": "Trykk på en fjernkontrolltast",
+          "es": "Pulsar una tecla del mando",
+          "da": "Tryk på en fjernbetjeningstast",
+          "ru": "Нажать кнопку пульта",
+          "pl": "Naciśnij przycisk pilota",
+          "ko": "리모컨 키 누르기",
+          "ar": "الضغط على زر في جهاز التحكم"
+        },
+        "titleFormatted": {
+          "en": "Press [[key]]",
+          "nl": "Druk op [[key]]",
+          "de": "[[key]] drücken",
+          "fr": "Appuyer sur [[key]]",
+          "it": "Premi [[key]]",
+          "sv": "Tryck på [[key]]",
+          "no": "Trykk på [[key]]",
+          "es": "Pulsar [[key]]",
+          "da": "Tryk på [[key]]",
+          "ru": "Нажать [[key]]",
+          "pl": "Naciśnij [[key]]",
+          "ko": "[[key]] 누르기",
+          "ar": "الضغط على [[key]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=tvbox"
+          },
+          {
+            "type": "autocomplete",
+            "name": "key",
+            "placeholder": {
+              "en": "Key",
+              "nl": "Toets",
+              "de": "Taste",
+              "fr": "Touche",
+              "it": "Tasto",
+              "sv": "Knapp",
+              "no": "Tast",
+              "es": "Tecla",
+              "da": "Tast",
+              "ru": "Кнопка",
+              "pl": "Przycisk",
+              "ko": "키",
+              "ar": "الزر"
+            }
+          }
+        ]
+      },
+      {
+        "id": "send_keys",
+        "title": {
+          "en": "Press several keys",
+          "nl": "Druk op meerdere toetsen",
+          "de": "Mehrere Tasten drücken",
+          "fr": "Appuyer sur plusieurs touches",
+          "it": "Premi più tasti",
+          "sv": "Tryck på flera knappar",
+          "no": "Trykk på flere taster",
+          "es": "Pulsar varias teclas",
+          "da": "Tryk på flere taster",
+          "ru": "Нажать несколько кнопок",
+          "pl": "Naciśnij kilka przycisków",
+          "ko": "여러 키 누르기",
+          "ar": "الضغط على عدة أزرار"
+        },
+        "titleFormatted": {
+          "en": "Press the keys [[keys]]",
+          "nl": "Druk op de toetsen [[keys]]",
+          "de": "Die Tasten [[keys]] drücken",
+          "fr": "Appuyer sur les touches [[keys]]",
+          "it": "Premi i tasti [[keys]]",
+          "sv": "Tryck på knapparna [[keys]]",
+          "no": "Trykk på tastene [[keys]]",
+          "es": "Pulsar las teclas [[keys]]",
+          "da": "Tryk på tasterne [[keys]]",
+          "ru": "Нажать кнопки [[keys]]",
+          "pl": "Naciśnij przyciski [[keys]]",
+          "ko": "[[keys]] 키 누르기",
+          "ar": "الضغط على الأزرار [[keys]]"
+        },
+        "hint": {
+          "en": "Separate keys with a space or comma, e.g. Guide ArrowDown Enter or 1 0 Enter.",
+          "nl": "Scheid toetsen met een spatie of komma, bv. Guide ArrowDown Enter of 1 0 Enter.",
+          "de": "Tasten mit Leerzeichen oder Komma trennen, z. B. Guide ArrowDown Enter oder 1 0 Enter.",
+          "fr": "Séparez les touches par un espace ou une virgule, p. ex. Guide ArrowDown Enter ou 1 0 Enter.",
+          "it": "Separa i tasti con uno spazio o una virgola, ad es. Guide ArrowDown Enter o 1 0 Enter.",
+          "sv": "Skilj knappar åt med mellanslag eller komma, t.ex. Guide ArrowDown Enter eller 1 0 Enter.",
+          "no": "Skill tastene med mellomrom eller komma, f.eks. Guide ArrowDown Enter eller 1 0 Enter.",
+          "es": "Separa las teclas con un espacio o una coma, p. ej. Guide ArrowDown Enter o 1 0 Enter.",
+          "da": "Adskil tasterne med mellemrum eller komma, f.eks. Guide ArrowDown Enter eller 1 0 Enter.",
+          "ru": "Разделяйте кнопки пробелом или запятой, например Guide ArrowDown Enter или 1 0 Enter.",
+          "pl": "Oddzielaj przyciski spacją lub przecinkiem, np. Guide ArrowDown Enter lub 1 0 Enter.",
+          "ko": "키는 공백이나 쉼표로 구분하세요. 예: Guide ArrowDown Enter 또는 1 0 Enter.",
+          "ar": "افصل الأزرار بمسافة أو فاصلة، مثل Guide ArrowDown Enter أو 1 0 Enter."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=tvbox"
+          },
+          {
+            "type": "text",
+            "name": "keys",
+            "placeholder": {
+              "en": "Guide ArrowDown Enter"
+            }
+          }
+        ]
+      },
+      {
+        "id": "record",
+        "title": {
+          "en": "Record the current program",
+          "nl": "Neem het huidige programma op",
+          "de": "Aktuelle Sendung aufnehmen",
+          "fr": "Enregistrer le programme en cours",
+          "it": "Registra il programma in corso",
+          "sv": "Spela in det aktuella programmet",
+          "no": "Ta opp gjeldende program",
+          "es": "Grabar el programa actual",
+          "da": "Optag det aktuelle program",
+          "ru": "Записать текущую передачу",
+          "pl": "Nagraj bieżący program",
+          "ko": "현재 프로그램 녹화",
+          "ar": "تسجيل البرنامج الحالي"
+        },
+        "hint": {
+          "en": "The box shows a confirmation on the TV.",
+          "nl": "De box toont een bevestiging op de tv.",
+          "de": "Die Box zeigt eine Bestätigung auf dem Fernseher.",
+          "fr": "La box affiche une confirmation à l'écran.",
+          "it": "Il box mostra una conferma sulla TV.",
+          "sv": "Boxen visar en bekräftelse på tv:n.",
+          "no": "Boksen viser en bekreftelse på TV-en.",
+          "es": "El decodificador muestra una confirmación en la tele.",
+          "da": "Boksen viser en bekræftelse på tv'et.",
+          "ru": "Приставка покажет подтверждение на экране.",
+          "pl": "Dekoder wyświetli potwierdzenie na ekranie.",
+          "ko": "박스가 TV에 확인 메시지를 표시합니다.",
+          "ar": "يعرض الجهاز تأكيدًا على التلفاز."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=tvbox"
+          }
+        ]
+      },
+      {
+        "id": "media_control",
+        "title": {
+          "en": "Playback control",
+          "nl": "Afspeelbediening",
+          "de": "Wiedergabesteuerung",
+          "fr": "Contrôle de lecture",
+          "it": "Controllo riproduzione",
+          "sv": "Uppspelningskontroll",
+          "no": "Avspillingskontroll",
+          "es": "Control de reproducción",
+          "da": "Afspilningskontrol",
+          "ru": "Управление воспроизведением",
+          "pl": "Sterowanie odtwarzaniem",
+          "ko": "재생 제어",
+          "ar": "التحكم في التشغيل"
+        },
+        "titleFormatted": {
+          "en": "Playback: [[command]]",
+          "nl": "Afspelen: [[command]]",
+          "de": "Wiedergabe: [[command]]",
+          "fr": "Lecture : [[command]]",
+          "it": "Riproduzione: [[command]]",
+          "sv": "Uppspelning: [[command]]",
+          "no": "Avspilling: [[command]]",
+          "es": "Reproducción: [[command]]",
+          "da": "Afspilning: [[command]]",
+          "ru": "Воспроизведение: [[command]]",
+          "pl": "Odtwarzanie: [[command]]",
+          "ko": "재생: [[command]]",
+          "ar": "التشغيل: [[command]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=tvbox"
+          },
+          {
+            "type": "dropdown",
+            "name": "command",
+            "values": [
+              {
+                "id": "play",
+                "label": {
+                  "en": "Play",
+                  "nl": "Afspelen",
+                  "de": "Wiedergabe",
+                  "fr": "Lecture",
+                  "it": "Play",
+                  "sv": "Spela",
+                  "no": "Spill",
+                  "es": "Reproducir",
+                  "da": "Afspil",
+                  "ru": "Воспроизведение",
+                  "pl": "Odtwórz",
+                  "ko": "재생",
+                  "ar": "تشغيل"
+                }
+              },
+              {
+                "id": "pause",
+                "label": {
+                  "en": "Pause",
+                  "nl": "Pauze",
+                  "de": "Pause",
+                  "fr": "Pause",
+                  "it": "Pausa",
+                  "sv": "Paus",
+                  "no": "Pause",
+                  "es": "Pausa",
+                  "da": "Pause",
+                  "ru": "Пауза",
+                  "pl": "Pauza",
+                  "ko": "일시정지",
+                  "ar": "إيقاف مؤقت"
+                }
+              },
+              {
+                "id": "play_pause",
+                "label": {
+                  "en": "Play/pause",
+                  "nl": "Afspelen/pauze",
+                  "de": "Wiedergabe/Pause",
+                  "fr": "Lecture/pause",
+                  "it": "Play/pausa",
+                  "sv": "Spela/paus",
+                  "no": "Spill/pause",
+                  "es": "Reproducir/pausa",
+                  "da": "Afspil/pause",
+                  "ru": "Воспр./пауза",
+                  "pl": "Odtwórz/pauza",
+                  "ko": "재생/일시정지",
+                  "ar": "تشغيل/إيقاف مؤقت"
+                }
+              },
+              {
+                "id": "stop",
+                "label": {
+                  "en": "Stop",
+                  "nl": "Stop",
+                  "de": "Stopp",
+                  "fr": "Stop",
+                  "it": "Stop",
+                  "sv": "Stopp",
+                  "no": "Stopp",
+                  "es": "Detener",
+                  "da": "Stop",
+                  "ru": "Стоп",
+                  "pl": "Stop",
+                  "ko": "정지",
+                  "ar": "إيقاف"
+                }
+              },
+              {
+                "id": "rewind",
+                "label": {
+                  "en": "Rewind",
+                  "nl": "Terugspoelen",
+                  "de": "Zurückspulen",
+                  "fr": "Retour rapide",
+                  "it": "Riavvolgi",
+                  "sv": "Spola bakåt",
+                  "no": "Spol tilbake",
+                  "es": "Rebobinar",
+                  "da": "Spol tilbage",
+                  "ru": "Перемотка назад",
+                  "pl": "Przewiń do tyłu",
+                  "ko": "되감기",
+                  "ar": "ترجيع"
+                }
+              },
+              {
+                "id": "fast_forward",
+                "label": {
+                  "en": "Fast forward",
+                  "nl": "Vooruitspoelen",
+                  "de": "Vorspulen",
+                  "fr": "Avance rapide",
+                  "it": "Avanti veloce",
+                  "sv": "Spola framåt",
+                  "no": "Spol fremover",
+                  "es": "Avance rápido",
+                  "da": "Spol frem",
+                  "ru": "Перемотка вперёд",
+                  "pl": "Przewiń do przodu",
+                  "ko": "빨리 감기",
+                  "ar": "تقديم سريع"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "show_message",
+        "title": {
+          "en": "Show a message on the TV",
+          "nl": "Toon een bericht op de tv",
+          "de": "Eine Nachricht auf dem Fernseher anzeigen",
+          "fr": "Afficher un message sur la TV",
+          "it": "Mostra un messaggio sulla TV",
+          "sv": "Visa ett meddelande på tv:n",
+          "no": "Vis en melding på TV-en",
+          "es": "Mostrar un mensaje en la tele",
+          "da": "Vis en besked på tv'et",
+          "ru": "Показать сообщение на телевизоре",
+          "pl": "Pokaż wiadomość na telewizorze",
+          "ko": "TV에 메시지 표시",
+          "ar": "عرض رسالة على التلفاز"
+        },
+        "titleFormatted": {
+          "en": "Show [[message]] on the TV",
+          "nl": "Toon [[message]] op de tv",
+          "de": "[[message]] auf dem Fernseher anzeigen",
+          "fr": "Afficher [[message]] sur la TV",
+          "it": "Mostra [[message]] sulla TV",
+          "sv": "Visa [[message]] på tv:n",
+          "no": "Vis [[message]] på TV-en",
+          "es": "Mostrar [[message]] en la tele",
+          "da": "Vis [[message]] på tv'et",
+          "ru": "Показать [[message]] на телевизоре",
+          "pl": "Pokaż [[message]] na telewizorze",
+          "ko": "TV에 [[message]] 표시",
+          "ar": "عرض [[message]] على التلفاز"
+        },
+        "hint": {
+          "en": "Shows a short notice on the TV for about 10 seconds. Experimental: not every box shows it.",
+          "nl": "Toont ongeveer 10 seconden een korte melding op de tv. Experimenteel: niet elke box toont ze.",
+          "de": "Zeigt etwa 10 Sekunden lang einen kurzen Hinweis auf dem Fernseher. Experimentell: nicht jede Box zeigt ihn an.",
+          "fr": "Affiche un court message à l'écran pendant environ 10 secondes. Expérimental : toutes les box ne l'affichent pas.",
+          "it": "Mostra un breve avviso sulla TV per circa 10 secondi. Sperimentale: non tutti i box lo mostrano.",
+          "sv": "Visar ett kort meddelande på tv:n i cirka 10 sekunder. Experimentellt: alla boxar visar det inte.",
+          "no": "Viser en kort melding på TV-en i omtrent 10 sekunder. Eksperimentelt: ikke alle bokser viser den.",
+          "es": "Muestra un aviso breve en la tele durante unos 10 segundos. Experimental: no todos los decodificadores lo muestran.",
+          "da": "Viser en kort besked på tv'et i ca. 10 sekunder. Eksperimentelt: ikke alle bokse viser den.",
+          "ru": "Показывает короткое уведомление на экране около 10 секунд. Экспериментально: не все приставки его показывают.",
+          "pl": "Wyświetla krótki komunikat na ekranie przez około 10 sekund. Eksperymentalne: nie każdy dekoder go pokazuje.",
+          "ko": "TV에 약 10초간 짧은 알림을 표시합니다. 실험적 기능: 모든 박스에서 표시되지는 않습니다.",
+          "ar": "يعرض إشعارًا قصيرًا على التلفاز لمدة 10 ثوانٍ تقريبًا. ميزة تجريبية: لا تعرضه كل الأجهزة."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=tvbox"
+          },
+          {
+            "type": "text",
+            "name": "message",
+            "placeholder": {
+              "en": "Message",
+              "nl": "Bericht",
+              "de": "Nachricht",
+              "fr": "Message",
+              "it": "Messaggio",
+              "sv": "Meddelande",
+              "no": "Melding",
+              "es": "Mensaje",
+              "da": "Besked",
+              "ru": "Сообщение",
+              "pl": "Wiadomość",
+              "ko": "메시지",
+              "ar": "الرسالة"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "drivers": [
+    {
+      "name": {
+        "en": "Telenet TV-box",
+        "nl": "Telenet TV-box",
+        "de": "Telenet TV-box",
+        "fr": "Telenet TV-box",
+        "it": "Telenet TV-box",
+        "sv": "Telenet TV-box",
+        "no": "Telenet TV-box",
+        "es": "Telenet TV-box",
+        "da": "Telenet TV-box",
+        "ru": "Telenet TV-box",
+        "pl": "Telenet TV-box",
+        "ko": "Telenet TV-box",
+        "ar": "Telenet TV-box"
+      },
+      "class": "settopbox",
+      "capabilities": [
+        "onoff",
+        "telenet_status",
+        "speaker_track",
+        "speaker_artist",
+        "telenet_source",
+        "telenet_time",
+        "telenet_progress",
+        "telenet_next",
+        "speaker_playing",
+        "speaker_position",
+        "speaker_duration",
+        "channel_up",
+        "channel_down"
+      ],
+      "capabilitiesOptions": {
+        "speaker_track": {
+          "title": {
+            "en": "Program",
+            "nl": "Programma",
+            "de": "Sendung",
+            "fr": "Programme",
+            "it": "Programma",
+            "sv": "Program",
+            "no": "Program",
+            "es": "Programa",
+            "da": "Program",
+            "ru": "Передача",
+            "pl": "Program",
+            "ko": "프로그램",
+            "ar": "البرنامج"
+          }
+        },
+        "speaker_artist": {
+          "title": {
+            "en": "Channel",
+            "nl": "Zender",
+            "de": "Sender",
+            "fr": "Chaîne",
+            "it": "Canale",
+            "sv": "Kanal",
+            "no": "Kanal",
+            "es": "Canal",
+            "da": "Kanal",
+            "ru": "Канал",
+            "pl": "Kanał",
+            "ko": "채널",
+            "ar": "القناة"
+          }
+        }
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "cloud"
+      ],
+      "images": {
+        "small": "/drivers/tvbox/assets/images/small.png",
+        "large": "/drivers/tvbox/assets/images/large.png",
+        "xlarge": "/drivers/tvbox/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "token"
+        },
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "repair": [
+        {
+          "id": "token"
+        }
+      ],
+      "settings": [
+        {
+          "id": "zap_method",
+          "type": "dropdown",
+          "label": {
+            "en": "Switch channels by",
+            "nl": "Zender kiezen via",
+            "de": "Senderwechsel per",
+            "fr": "Changer de chaîne en",
+            "it": "Cambia canale",
+            "sv": "Byt kanal genom att",
+            "no": "Bytt kanal ved å",
+            "es": "Cambiar de canal",
+            "da": "Skift kanal ved at",
+            "ru": "Переключение каналов",
+            "pl": "Przełączanie kanałów",
+            "ko": "채널 전환 방식",
+            "ar": "تبديل القنوات عبر"
+          },
+          "hint": {
+            "en": "Typing the number works on every box. If channels change unreliably, try sending the channel directly.",
+            "nl": "Het nummer intikken werkt op elke box. Als wisselen niet betrouwbaar lukt, probeer dan de zender rechtstreeks door te sturen.",
+            "de": "Nummer eintippen funktioniert mit jeder Box. Klappt der Wechsel unzuverlässig, sende den Sender direkt.",
+            "fr": "Taper le numéro fonctionne sur toutes les box. Si le changement n'est pas fiable, essayez d'envoyer la chaîne directement.",
+            "it": "Digitare il numero funziona su ogni box. Se il cambio non è affidabile, prova a inviare direttamente il canale.",
+            "sv": "Att slå numret fungerar på alla boxar. Om kanalbytet är opålitligt, prova att skicka kanalen direkt.",
+            "no": "Å taste nummeret fungerer på alle bokser. Hvis kanalbyttet er ustabilt, prøv å sende kanalen direkte.",
+            "es": "Teclear el número funciona en todos los decodificadores. Si el cambio no es fiable, prueba a enviar el canal directamente.",
+            "da": "At indtaste nummeret virker på alle bokse. Hvis kanalskift er ustabilt, så prøv at sende kanalen direkte.",
+            "ru": "Набор номера работает на любой приставке. Если переключение ненадёжно, попробуйте прямую отправку канала.",
+            "pl": "Wpisywanie numeru działa na każdym dekoderze. Jeśli przełączanie jest zawodne, spróbuj wysyłać kanał bezpośrednio.",
+            "ko": "번호 입력은 모든 박스에서 작동합니다. 전환이 불안정하면 채널 직접 전송을 사용해 보세요.",
+            "ar": "إدخال الرقم يعمل على كل الأجهزة. إذا كان التبديل غير موثوق، فجرّب إرسال القناة مباشرة."
+          },
+          "value": "keys",
+          "values": [
+            {
+              "id": "keys",
+              "label": {
+                "en": "Typing the number (like the remote)",
+                "nl": "Het nummer intikken (zoals de afstandsbediening)",
+                "de": "Nummer eintippen (wie die Fernbedienung)",
+                "fr": "Tapant le numéro (comme la télécommande)",
+                "it": "Digitando il numero (come il telecomando)",
+                "sv": "Slå numret (som fjärrkontrollen)",
+                "no": "Taste nummeret (som fjernkontrollen)",
+                "es": "Tecleando el número (como el mando)",
+                "da": "Indtaste nummeret (som fjernbetjeningen)",
+                "ru": "Набором номера (как с пульта)",
+                "pl": "Wpisując numer (jak pilot)",
+                "ko": "번호 입력(리모컨처럼)",
+                "ar": "إدخال الرقم (مثل جهاز التحكم)"
+              }
+            },
+            {
+              "id": "push",
+              "label": {
+                "en": "Sending the channel directly",
+                "nl": "De zender rechtstreeks doorsturen",
+                "de": "Sender direkt senden",
+                "fr": "Envoyant la chaîne directement",
+                "it": "Inviando direttamente il canale",
+                "sv": "Skicka kanalen direkt",
+                "no": "Sende kanalen direkte",
+                "es": "Enviando el canal directamente",
+                "da": "Sende kanalen direkte",
+                "ru": "Прямой отправкой канала",
+                "pl": "Wysyłając kanał bezpośrednio",
+                "ko": "채널 직접 전송",
+                "ar": "إرسال القناة مباشرة"
+              }
+            }
+          ]
+        },
+        {
+          "id": "album_art",
+          "type": "dropdown",
+          "label": {
+            "en": "Picture in Homey",
+            "nl": "Afbeelding in Homey",
+            "de": "Bild in Homey",
+            "fr": "Image dans Homey",
+            "it": "Immagine in Homey",
+            "sv": "Bild i Homey",
+            "no": "Bilde i Homey",
+            "es": "Imagen en Homey",
+            "da": "Billede i Homey",
+            "ru": "Изображение в Homey",
+            "pl": "Obraz w Homey",
+            "ko": "Homey의 이미지",
+            "ar": "الصورة في Homey"
+          },
+          "value": "crop",
+          "values": [
+            {
+              "id": "crop",
+              "label": {
+                "en": "Crop to square (fills the picture)",
+                "nl": "Bijsnijden tot vierkant (vult het beeld)",
+                "de": "Quadratisch zuschneiden (füllt das Bild)",
+                "fr": "Recadrer en carré (remplit l'image)",
+                "it": "Ritaglia a quadrato (riempie l'immagine)",
+                "sv": "Beskär till kvadrat (fyller bilden)",
+                "no": "Beskjær til kvadrat (fyller bildet)",
+                "es": "Recortar a cuadrado (llena la imagen)",
+                "da": "Beskær til kvadrat (fylder billedet)",
+                "ru": "Обрезать до квадрата (заполняет кадр)",
+                "pl": "Przytnij do kwadratu (wypełnia obraz)",
+                "ko": "정사각형으로 자르기(화면 채우기)",
+                "ar": "اقتصاص إلى مربع (يملأ الصورة)"
+              }
+            },
+            {
+              "id": "fit",
+              "label": {
+                "en": "Whole picture with bars",
+                "nl": "Volledig beeld met balken",
+                "de": "Ganzes Bild mit Balken",
+                "fr": "Image entière avec bandes",
+                "it": "Immagine intera con bande",
+                "sv": "Hela bilden med kanter",
+                "no": "Hele bildet med kanter",
+                "es": "Imagen completa con franjas",
+                "da": "Hele billedet med bjælker",
+                "ru": "Весь кадр с полосами",
+                "pl": "Cały obraz z paskami",
+                "ko": "여백 포함 전체 이미지",
+                "ar": "الصورة كاملة مع أشرطة"
+              }
+            },
+            {
+              "id": "original",
+              "label": {
+                "en": "Original (not edited, least memory)",
+                "nl": "Origineel (niet bewerkt, minste geheugen)",
+                "de": "Original (unbearbeitet, wenigster Speicher)",
+                "fr": "Original (non modifié, moins de mémoire)",
+                "it": "Originale (non modificata, meno memoria)",
+                "sv": "Original (oredigerad, minst minne)",
+                "no": "Original (uredigert, minst minne)",
+                "es": "Original (sin editar, menos memoria)",
+                "da": "Original (uredigeret, mindst hukommelse)",
+                "ru": "Оригинал (без обработки, меньше памяти)",
+                "pl": "Oryginał (bez obróbki, najmniej pamięci)",
+                "ko": "원본(편집 안 함, 메모리 최소)",
+                "ar": "الأصل (دون تعديل، أقل استهلاك للذاكرة)"
+              }
+            }
+          ]
+        }
+      ],
+      "id": "tvbox"
+    }
+  ],
+  "widgets": {
+    "remote": {
+      "name": {
+        "en": "Telenet remote",
+        "nl": "Telenet-afstandsbediening",
+        "de": "Telenet-Fernbedienung",
+        "fr": "Télécommande Telenet",
+        "it": "Telecomando Telenet",
+        "sv": "Telenet-fjärrkontroll",
+        "no": "Telenet-fjernkontroll",
+        "es": "Mando Telenet",
+        "da": "Telenet-fjernbetjening",
+        "ru": "Пульт Telenet",
+        "pl": "Pilot Telenet",
+        "ko": "Telenet 리모컨",
+        "ar": "جهاز تحكم Telenet"
+      },
+      "height": 440,
+      "transparent": false,
+      "settings": [
+        {
+          "id": "device",
+          "type": "autocomplete",
+          "title": {
+            "en": "TV-box",
+            "nl": "TV-box",
+            "de": "TV-box",
+            "fr": "TV-box",
+            "it": "TV-box",
+            "sv": "TV-box",
+            "no": "TV-box",
+            "es": "TV-box",
+            "da": "TV-box",
+            "ru": "TV-box",
+            "pl": "TV-box",
+            "ko": "TV-box",
+            "ar": "TV-box"
+          }
+        }
+      ],
+      "api": {
+        "getState": {
+          "method": "GET",
+          "path": "/state"
+        },
+        "getChannels": {
+          "method": "GET",
+          "path": "/channels"
+        },
+        "postKey": {
+          "method": "POST",
+          "path": "/key"
+        },
+        "postChannel": {
+          "method": "POST",
+          "path": "/channel"
+        },
+        "getGuide": {
+          "method": "GET",
+          "path": "/guide"
+        },
+        "getRecordings": {
+          "method": "GET",
+          "path": "/recordings"
+        },
+        "getEpisodes": {
+          "method": "GET",
+          "path": "/episodes"
+        },
+        "postPlay": {
+          "method": "POST",
+          "path": "/play"
+        },
+        "postLog": {
+          "method": "POST",
+          "path": "/log"
+        }
+      },
+      "id": "remote"
+    }
+  },
+  "capabilities": {
+    "telenet_next": {
+      "type": "string",
+      "title": {
+        "en": "Up next",
+        "nl": "Straks",
+        "de": "Danach",
+        "fr": "Ensuite",
+        "it": "A seguire",
+        "sv": "Härnäst",
+        "no": "Neste",
+        "es": "A continuación",
+        "da": "Næste",
+        "ru": "Далее",
+        "pl": "Następnie",
+        "ko": "다음 프로그램",
+        "ar": "التالي"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/next.svg"
+    },
+    "telenet_progress": {
+      "type": "number",
+      "title": {
+        "en": "Progress",
+        "nl": "Voortgang",
+        "de": "Fortschritt",
+        "fr": "Progression",
+        "it": "Avanzamento",
+        "sv": "Förlopp",
+        "no": "Fremdrift",
+        "es": "Progreso",
+        "da": "Fremskridt",
+        "ru": "Прогресс",
+        "pl": "Postęp",
+        "ko": "진행률",
+        "ar": "التقدم"
+      },
+      "units": {
+        "en": "%"
+      },
+      "decimals": 0,
+      "min": 0,
+      "max": 100,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": false,
+      "icon": "/assets/capabilities/progress.svg"
+    },
+    "telenet_recording_used": {
+      "type": "number",
+      "title": {
+        "en": "Recording space used",
+        "nl": "Opnameruimte gebruikt",
+        "de": "Aufnahmespeicher belegt",
+        "fr": "Espace d'enregistrement utilisé",
+        "it": "Spazio registrazioni usato",
+        "sv": "Inspelningsutrymme använt",
+        "no": "Opptaksplass brukt",
+        "es": "Espacio de grabación usado",
+        "da": "Optagelsesplads brugt",
+        "ru": "Занято места для записей",
+        "pl": "Zajęte miejsce na nagrania",
+        "ko": "녹화 공간 사용량",
+        "ar": "مساحة التسجيل المستخدمة"
+      },
+      "units": {
+        "en": "%"
+      },
+      "decimals": 1,
+      "min": 0,
+      "max": 100,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "icon": "/assets/capabilities/recording.svg"
+    },
+    "telenet_source": {
+      "type": "string",
+      "title": {
+        "en": "Watching",
+        "nl": "Kijkt naar",
+        "de": "Wiedergabe",
+        "fr": "Lecture",
+        "it": "In visione",
+        "sv": "Tittar på",
+        "no": "Ser på",
+        "es": "Viendo",
+        "da": "Ser",
+        "ru": "Просмотр",
+        "pl": "Oglądane",
+        "ko": "시청 중",
+        "ar": "يشاهد"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/source.svg"
+    },
+    "telenet_status": {
+      "type": "enum",
+      "title": {
+        "en": "Status",
+        "nl": "Status",
+        "de": "Status",
+        "fr": "Statut",
+        "it": "Stato",
+        "sv": "Status",
+        "no": "Status",
+        "es": "Estado",
+        "da": "Status",
+        "ru": "Статус",
+        "pl": "Stan",
+        "ko": "상태",
+        "ar": "الحالة"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/status.svg",
+      "values": [
+        {
+          "id": "running",
+          "title": {
+            "en": "On",
+            "nl": "Aan",
+            "de": "Ein",
+            "fr": "Allumée",
+            "it": "Accesa",
+            "sv": "På",
+            "no": "På",
+            "es": "Encendido",
+            "da": "Tændt",
+            "ru": "Включена",
+            "pl": "Włączony",
+            "ko": "켜짐",
+            "ar": "قيد التشغيل"
+          }
+        },
+        {
+          "id": "standby",
+          "title": {
+            "en": "Standby",
+            "nl": "Stand-by",
+            "de": "Standby",
+            "fr": "Veille",
+            "it": "Standby",
+            "sv": "Viloläge",
+            "no": "Hvilemodus",
+            "es": "En espera",
+            "da": "Standby",
+            "ru": "Ожидание",
+            "pl": "Czuwanie",
+            "ko": "대기",
+            "ar": "وضع الاستعداد"
+          }
+        },
+        {
+          "id": "network_standby",
+          "title": {
+            "en": "Eco standby",
+            "nl": "Eco-stand-by",
+            "de": "Öko-Standby",
+            "fr": "Veille éco",
+            "it": "Standby eco",
+            "sv": "Eko-viloläge",
+            "no": "Øko-hvilemodus",
+            "es": "Espera eco",
+            "da": "Øko-standby",
+            "ru": "Эко-ожидание",
+            "pl": "Czuwanie eko",
+            "ko": "절전 대기",
+            "ar": "استعداد اقتصادي"
+          }
+        },
+        {
+          "id": "offline",
+          "title": {
+            "en": "Offline",
+            "nl": "Offline",
+            "de": "Offline",
+            "fr": "Hors ligne",
+            "it": "Offline",
+            "sv": "Offline",
+            "no": "Frakoblet",
+            "es": "Desconectado",
+            "da": "Offline",
+            "ru": "Не в сети",
+            "pl": "Offline",
+            "ko": "오프라인",
+            "ar": "غير متصل"
+          }
+        },
+        {
+          "id": "unknown",
+          "title": {
+            "en": "Unknown",
+            "nl": "Onbekend",
+            "de": "Unbekannt",
+            "fr": "Inconnu",
+            "it": "Sconosciuto",
+            "sv": "Okänd",
+            "no": "Ukjent",
+            "es": "Desconocido",
+            "da": "Ukendt",
+            "ru": "Неизвестно",
+            "pl": "Nieznany",
+            "ko": "알 수 없음",
+            "ar": "غير معروف"
+          }
+        }
+      ]
+    },
+    "telenet_time": {
+      "type": "string",
+      "title": {
+        "en": "Time slot",
+        "nl": "Uitzendtijd",
+        "de": "Sendezeit",
+        "fr": "Horaire",
+        "it": "Orario",
+        "sv": "Sändningstid",
+        "no": "Sendetid",
+        "es": "Horario",
+        "da": "Sendetid",
+        "ru": "Время эфира",
+        "pl": "Godziny emisji",
+        "ko": "방송 시간",
+        "ar": "وقت البث"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/time.svg"
+    }
+  }
+}

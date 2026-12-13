@@ -1,0 +1,22 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Watching",
+    "nl": "Kijkt naar",
+    "de": "Wiedergabe",
+    "fr": "Lecture",
+    "it": "In visione",
+    "sv": "Tittar på",
+    "no": "Ser på",
+    "es": "Viendo",
+    "da": "Ser",
+    "ru": "Просмотр",
+    "pl": "Oglądane",
+    "ko": "시청 중",
+    "ar": "يشاهد"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/source.svg"
+}

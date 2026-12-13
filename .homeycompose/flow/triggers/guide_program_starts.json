@@ -1,0 +1,211 @@
+{
+  "title": {
+    "en": "A program starts (TV guide)",
+    "nl": "Een programma begint (tv-gids)",
+    "de": "Eine Sendung beginnt (TV-Programm)",
+    "fr": "Un programme commence (guide TV)",
+    "it": "Inizia un programma (guida TV)",
+    "sv": "Ett program börjar (TV-guide)",
+    "no": "Et program starter (TV-guide)",
+    "es": "Empieza un programa (guía de TV)",
+    "da": "Et program starter (tv-guide)",
+    "ru": "Начинается передача (телегид)",
+    "pl": "Zaczyna się program (przewodnik TV)",
+    "ko": "프로그램 시작(TV 가이드)",
+    "ar": "يبدأ برنامج (دليل البرامج)"
+  },
+  "titleFormatted": {
+    "en": "[[minutes]] min before [[title]] starts on [[channel]]",
+    "nl": "[[minutes]] min voor [[title]] begint op [[channel]]",
+    "de": "[[minutes]] Min. bevor [[title]] auf [[channel]] beginnt",
+    "fr": "[[minutes]] min avant le début de [[title]] sur [[channel]]",
+    "it": "[[minutes]] min prima che inizi [[title]] su [[channel]]",
+    "sv": "[[minutes]] min innan [[title]] börjar på [[channel]]",
+    "no": "[[minutes]] min før [[title]] starter på [[channel]]",
+    "es": "[[minutes]] min antes de que empiece [[title]] en [[channel]]",
+    "da": "[[minutes]] min. før [[title]] starter på [[channel]]",
+    "ru": "За [[minutes]] мин до начала [[title]] на [[channel]]",
+    "pl": "[[minutes]] min przed rozpoczęciem [[title]] na [[channel]]",
+    "ko": "[[channel]]에서 [[title]] 시작 [[minutes]]분 전",
+    "ar": "قبل [[minutes]] دقيقة من بدء [[title]] على [[channel]]"
+  },
+  "hint": {
+    "en": "Title: part of the name is enough, not case-sensitive. Use 0 minutes to trigger at the start.",
+    "nl": "Titel: een deel van de naam volstaat, hoofdletters maken niet uit. Gebruik 0 minuten om bij de start af te gaan.",
+    "de": "Titel: ein Teil des Namens reicht, Groß-/Kleinschreibung egal. 0 Minuten löst beim Start aus.",
+    "fr": "Titre : une partie du nom suffit, sans tenir compte des majuscules. 0 minute déclenche au début.",
+    "it": "Titolo: basta una parte del nome, maiuscole indifferenti. Con 0 minuti scatta all'inizio.",
+    "sv": "Titel: en del av namnet räcker, versaler spelar ingen roll. 0 minuter utlöser vid start.",
+    "no": "Tittel: en del av navnet holder, store/små bokstaver spiller ingen rolle. 0 minutter utløser ved start.",
+    "es": "Título: basta con parte del nombre, sin distinguir mayúsculas. Con 0 minutos se activa al empezar.",
+    "da": "Titel: en del af navnet er nok, store/små bogstaver er ligegyldige. 0 minutter udløser ved start.",
+    "ru": "Название: достаточно части, регистр не важен. 0 минут — срабатывание в начале.",
+    "pl": "Tytuł: wystarczy część nazwy, wielkość liter bez znaczenia. 0 minut wyzwala na początku.",
+    "ko": "제목: 이름 일부만 입력해도 되며 대소문자는 구분하지 않습니다. 0분이면 시작할 때 실행됩니다.",
+    "ar": "العنوان: يكفي جزء من الاسم ولا يهم حجم الأحرف. 0 دقيقة يعني التشغيل عند البدء."
+  },
+  "args": [
+    {
+      "type": "number",
+      "name": "minutes",
+      "min": 0,
+      "max": 120,
+      "step": 1,
+      "placeholder": {
+        "en": "Minutes",
+        "nl": "Minuten",
+        "de": "Minuten",
+        "fr": "Minutes",
+        "it": "Minuti",
+        "sv": "Minuter",
+        "no": "Minutter",
+        "es": "Minutos",
+        "da": "Minutter",
+        "ru": "Минуты",
+        "pl": "Minuty",
+        "ko": "분",
+        "ar": "الدقائق"
+      }
+    },
+    {
+      "type": "text",
+      "name": "title",
+      "placeholder": {
+        "en": "Title",
+        "nl": "Titel",
+        "de": "Titel",
+        "fr": "Titre",
+        "it": "Titolo",
+        "sv": "Titel",
+        "no": "Tittel",
+        "es": "Título",
+        "da": "Titel",
+        "ru": "Название",
+        "pl": "Tytuł",
+        "ko": "제목",
+        "ar": "العنوان"
+      }
+    },
+    {
+      "type": "autocomplete",
+      "name": "channel",
+      "placeholder": {
+        "en": "Channel",
+        "nl": "Zender",
+        "de": "Sender",
+        "fr": "Chaîne",
+        "it": "Canale",
+        "sv": "Kanal",
+        "no": "Kanal",
+        "es": "Canal",
+        "da": "Kanal",
+        "ru": "Канал",
+        "pl": "Kanał",
+        "ko": "채널",
+        "ar": "القناة"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "title",
+      "type": "string",
+      "title": {
+        "en": "Title",
+        "nl": "Titel",
+        "de": "Titel",
+        "fr": "Titre",
+        "it": "Titolo",
+        "sv": "Titel",
+        "no": "Tittel",
+        "es": "Título",
+        "da": "Titel",
+        "ru": "Название",
+        "pl": "Tytuł",
+        "ko": "제목",
+        "ar": "العنوان"
+      },
+      "example": "Het Journaal"
+    },
+    {
+      "name": "episode",
+      "type": "string",
+      "title": {
+        "en": "Episode",
+        "nl": "Aflevering",
+        "de": "Folge",
+        "fr": "Épisode",
+        "it": "Episodio",
+        "sv": "Avsnitt",
+        "no": "Episode",
+        "es": "Episodio",
+        "da": "Afsnit",
+        "ru": "Эпизод",
+        "pl": "Odcinek",
+        "ko": "에피소드",
+        "ar": "الحلقة"
+      },
+      "example": "Aflevering 3"
+    },
+    {
+      "name": "channel",
+      "type": "string",
+      "title": {
+        "en": "Channel",
+        "nl": "Zender",
+        "de": "Sender",
+        "fr": "Chaîne",
+        "it": "Canale",
+        "sv": "Kanal",
+        "no": "Kanal",
+        "es": "Canal",
+        "da": "Kanal",
+        "ru": "Канал",
+        "pl": "Kanał",
+        "ko": "채널",
+        "ar": "القناة"
+      },
+      "example": "VRT 1"
+    },
+    {
+      "name": "number",
+      "type": "number",
+      "title": {
+        "en": "Channel number",
+        "nl": "Zendernummer",
+        "de": "Sendernummer",
+        "fr": "Numéro de chaîne",
+        "it": "Numero canale",
+        "sv": "Kanalnummer",
+        "no": "Kanalnummer",
+        "es": "Número de canal",
+        "da": "Kanalnummer",
+        "ru": "Номер канала",
+        "pl": "Numer kanału",
+        "ko": "채널 번호",
+        "ar": "رقم القناة"
+      },
+      "example": 1
+    },
+    {
+      "name": "start",
+      "type": "string",
+      "title": {
+        "en": "Start time",
+        "nl": "Beginuur",
+        "de": "Beginn",
+        "fr": "Heure de début",
+        "it": "Ora di inizio",
+        "sv": "Starttid",
+        "no": "Starttid",
+        "es": "Hora de inicio",
+        "da": "Starttid",
+        "ru": "Время начала",
+        "pl": "Godzina rozpoczęcia",
+        "ko": "시작 시간",
+        "ar": "وقت البدء"
+      },
+      "example": "19:00"
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "name": {
+    "en": "Telenet TV-box",
+    "nl": "Telenet TV-box",
+    "de": "Telenet TV-box",
+    "fr": "Telenet TV-box",
+    "it": "Telenet TV-box",
+    "sv": "Telenet TV-box",
+    "no": "Telenet TV-box",
+    "es": "Telenet TV-box",
+    "da": "Telenet TV-box",
+    "ru": "Telenet TV-box",
+    "pl": "Telenet TV-box",
+    "ko": "Telenet TV-box",
+    "ar": "Telenet TV-box"
+  },
+  "class": "settopbox",
+  "capabilities": [
+    "onoff",
+    "telenet_status",
+    "speaker_track",
+    "speaker_artist",
+    "telenet_source",
+    "telenet_time",
+    "telenet_progress",
+    "telenet_next",
+    "speaker_playing",
+    "speaker_position",
+    "speaker_duration",
+    "channel_up",
+    "channel_down"
+  ],
+  "capabilitiesOptions": {
+    "speaker_track": {
+      "title": {
+        "en": "Program",
+        "nl": "Programma",
+        "de": "Sendung",
+        "fr": "Programme",
+        "it": "Programma",
+        "sv": "Program",
+        "no": "Program",
+        "es": "Programa",
+        "da": "Program",
+        "ru": "Передача",
+        "pl": "Program",
+        "ko": "프로그램",
+        "ar": "البرنامج"
+      }
+    },
+    "speaker_artist": {
+      "title": {
+        "en": "Channel",
+        "nl": "Zender",
+        "de": "Sender",
+        "fr": "Chaîne",
+        "it": "Canale",
+        "sv": "Kanal",
+        "no": "Kanal",
+        "es": "Canal",
+        "da": "Kanal",
+        "ru": "Канал",
+        "pl": "Kanał",
+        "ko": "채널",
+        "ar": "القناة"
+      }
+    }
+  },
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "cloud"
+  ],
+  "images": {
+    "small": "{{driverAssetsPath}}/images/small.png",
+    "large": "{{driverAssetsPath}}/images/large.png",
+    "xlarge": "{{driverAssetsPath}}/images/xlarge.png"
+  },
+  "pair": [
+    {
+      "id": "token"
+    },
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": {
+        "next": "add_devices"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ],
+  "repair": [
+    {
+      "id": "token"
+    }
+  ],
+  "settings": [
+    {
+      "id": "zap_method",
+      "type": "dropdown",
+      "label": {
+        "en": "Switch channels by",
+        "nl": "Zender kiezen via",
+        "de": "Senderwechsel per",
+        "fr": "Changer de chaîne en",
+        "it": "Cambia canale",
+        "sv": "Byt kanal genom att",
+        "no": "Bytt kanal ved å",
+        "es": "Cambiar de canal",
+        "da": "Skift kanal ved at",
+        "ru": "Переключение каналов",
+        "pl": "Przełączanie kanałów",
+        "ko": "채널 전환 방식",
+        "ar": "تبديل القنوات عبر"
+      },
+      "hint": {
+        "en": "Typing the number works on every box. If channels change unreliably, try sending the channel directly.",
+        "nl": "Het nummer intikken werkt op elke box. Als wisselen niet betrouwbaar lukt, probeer dan de zender rechtstreeks door te sturen.",
+        "de": "Nummer eintippen funktioniert mit jeder Box. Klappt der Wechsel unzuverlässig, sende den Sender direkt.",
+        "fr": "Taper le numéro fonctionne sur toutes les box. Si le changement n'est pas fiable, essayez d'envoyer la chaîne directement.",
+        "it": "Digitare il numero funziona su ogni box. Se il cambio non è affidabile, prova a inviare direttamente il canale.",
+        "sv": "Att slå numret fungerar på alla boxar. Om kanalbytet är opålitligt, prova att skicka kanalen direkt.",
+        "no": "Å taste nummeret fungerer på alle bokser. Hvis kanalbyttet er ustabilt, prøv å sende kanalen direkte.",
+        "es": "Teclear el número funciona en todos los decodificadores. Si el cambio no es fiable, prueba a enviar el canal directamente.",
+        "da": "At indtaste nummeret virker på alle bokse. Hvis kanalskift er ustabilt, så prøv at sende kanalen direkte.",
+        "ru": "Набор номера работает на любой приставке. Если переключение ненадёжно, попробуйте прямую отправку канала.",
+        "pl": "Wpisywanie numeru działa na każdym dekoderze. Jeśli przełączanie jest zawodne, spróbuj wysyłać kanał bezpośrednio.",
+        "ko": "번호 입력은 모든 박스에서 작동합니다. 전환이 불안정하면 채널 직접 전송을 사용해 보세요.",
+        "ar": "إدخال الرقم يعمل على كل الأجهزة. إذا كان التبديل غير موثوق، فجرّب إرسال القناة مباشرة."
+      },
+      "value": "keys",
+      "values": [
+        {
+          "id": "keys",
+          "label": {
+            "en": "Typing the number (like the remote)",
+            "nl": "Het nummer intikken (zoals de afstandsbediening)",
+            "de": "Nummer eintippen (wie die Fernbedienung)",
+            "fr": "Tapant le numéro (comme la télécommande)",
+            "it": "Digitando il numero (come il telecomando)",
+            "sv": "Slå numret (som fjärrkontrollen)",
+            "no": "Taste nummeret (som fjernkontrollen)",
+            "es": "Tecleando el número (como el mando)",
+            "da": "Indtaste nummeret (som fjernbetjeningen)",
+            "ru": "Набором номера (как с пульта)",
+            "pl": "Wpisując numer (jak pilot)",
+            "ko": "번호 입력(리모컨처럼)",
+            "ar": "إدخال الرقم (مثل جهاز التحكم)"
+          }
+        },
+        {
+          "id": "push",
+          "label": {
+            "en": "Sending the channel directly",
+            "nl": "De zender rechtstreeks doorsturen",
+            "de": "Sender direkt senden",
+            "fr": "Envoyant la chaîne directement",
+            "it": "Inviando direttamente il canale",
+            "sv": "Skicka kanalen direkt",
+            "no": "Sende kanalen direkte",
+            "es": "Enviando el canal directamente",
+            "da": "Sende kanalen direkte",
+            "ru": "Прямой отправкой канала",
+            "pl": "Wysyłając kanał bezpośrednio",
+            "ko": "채널 직접 전송",
+            "ar": "إرسال القناة مباشرة"
+          }
+        }
+      ]
+    },
+    {
+      "id": "album_art",
+      "type": "dropdown",
+      "label": {
+        "en": "Picture in Homey",
+        "nl": "Afbeelding in Homey",
+        "de": "Bild in Homey",
+        "fr": "Image dans Homey",
+        "it": "Immagine in Homey",
+        "sv": "Bild i Homey",
+        "no": "Bilde i Homey",
+        "es": "Imagen en Homey",
+        "da": "Billede i Homey",
+        "ru": "Изображение в Homey",
+        "pl": "Obraz w Homey",
+        "ko": "Homey의 이미지",
+        "ar": "الصورة في Homey"
+      },
+      "value": "crop",
+      "values": [
+        {
+          "id": "crop",
+          "label": {
+            "en": "Crop to square (fills the picture)",
+            "nl": "Bijsnijden tot vierkant (vult het beeld)",
+            "de": "Quadratisch zuschneiden (füllt das Bild)",
+            "fr": "Recadrer en carré (remplit l'image)",
+            "it": "Ritaglia a quadrato (riempie l'immagine)",
+            "sv": "Beskär till kvadrat (fyller bilden)",
+            "no": "Beskjær til kvadrat (fyller bildet)",
+            "es": "Recortar a cuadrado (llena la imagen)",
+            "da": "Beskær til kvadrat (fylder billedet)",
+            "ru": "Обрезать до квадрата (заполняет кадр)",
+            "pl": "Przytnij do kwadratu (wypełnia obraz)",
+            "ko": "정사각형으로 자르기(화면 채우기)",
+            "ar": "اقتصاص إلى مربع (يملأ الصورة)"
+          }
+        },
+        {
+          "id": "fit",
+          "label": {
+            "en": "Whole picture with bars",
+            "nl": "Volledig beeld met balken",
+            "de": "Ganzes Bild mit Balken",
+            "fr": "Image entière avec bandes",
+            "it": "Immagine intera con bande",
+            "sv": "Hela bilden med kanter",
+            "no": "Hele bildet med kanter",
+            "es": "Imagen completa con franjas",
+            "da": "Hele billedet med bjælker",
+            "ru": "Весь кадр с полосами",
+            "pl": "Cały obraz z paskami",
+            "ko": "여백 포함 전체 이미지",
+            "ar": "الصورة كاملة مع أشرطة"
+          }
+        },
+        {
+          "id": "original",
+          "label": {
+            "en": "Original (not edited, least memory)",
+            "nl": "Origineel (niet bewerkt, minste geheugen)",
+            "de": "Original (unbearbeitet, wenigster Speicher)",
+            "fr": "Original (non modifié, moins de mémoire)",
+            "it": "Originale (non modificata, meno memoria)",
+            "sv": "Original (oredigerad, minst minne)",
+            "no": "Original (uredigert, minst minne)",
+            "es": "Original (sin editar, menos memoria)",
+            "da": "Original (uredigeret, mindst hukommelse)",
+            "ru": "Оригинал (без обработки, меньше памяти)",
+            "pl": "Oryginał (bez obróbki, najmniej pamięci)",
+            "ko": "원본(편집 안 함, 메모리 최소)",
+            "ar": "الأصل (دون تعديل، أقل استهلاك للذاكرة)"
+          }
+        }
+      ]
+    }
+  ]
+}

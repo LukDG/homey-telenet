@@ -1,0 +1,8 @@
+README.md
+VERSIONING.md
+CHANGELOG.md
+scripts/
+test/
+*.zip
+token.txt
+_repo.tar

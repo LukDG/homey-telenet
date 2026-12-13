@@ -1,0 +1,78 @@
+{
+  "name": {
+    "en": "Telenet remote",
+    "nl": "Telenet-afstandsbediening",
+    "de": "Telenet-Fernbedienung",
+    "fr": "Télécommande Telenet",
+    "it": "Telecomando Telenet",
+    "sv": "Telenet-fjärrkontroll",
+    "no": "Telenet-fjernkontroll",
+    "es": "Mando Telenet",
+    "da": "Telenet-fjernbetjening",
+    "ru": "Пульт Telenet",
+    "pl": "Pilot Telenet",
+    "ko": "Telenet 리모컨",
+    "ar": "جهاز تحكم Telenet"
+  },
+  "height": 440,
+  "transparent": false,
+  "settings": [
+    {
+      "id": "device",
+      "type": "autocomplete",
+      "title": {
+        "en": "TV-box",
+        "nl": "TV-box",
+        "de": "TV-box",
+        "fr": "TV-box",
+        "it": "TV-box",
+        "sv": "TV-box",
+        "no": "TV-box",
+        "es": "TV-box",
+        "da": "TV-box",
+        "ru": "TV-box",
+        "pl": "TV-box",
+        "ko": "TV-box",
+        "ar": "TV-box"
+      }
+    }
+  ],
+  "api": {
+    "getState": {
+      "method": "GET",
+      "path": "/state"
+    },
+    "getChannels": {
+      "method": "GET",
+      "path": "/channels"
+    },
+    "postKey": {
+      "method": "POST",
+      "path": "/key"
+    },
+    "postChannel": {
+      "method": "POST",
+      "path": "/channel"
+    },
+    "getGuide": {
+      "method": "GET",
+      "path": "/guide"
+    },
+    "getRecordings": {
+      "method": "GET",
+      "path": "/recordings"
+    },
+    "getEpisodes": {
+      "method": "GET",
+      "path": "/episodes"
+    },
+    "postPlay": {
+      "method": "POST",
+      "path": "/play"
+    },
+    "postLog": {
+      "method": "POST",
+      "path": "/log"
+    }
+  }
+}

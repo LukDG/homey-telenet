@@ -1,0 +1,22 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Time slot",
+    "nl": "Uitzendtijd",
+    "de": "Sendezeit",
+    "fr": "Horaire",
+    "it": "Orario",
+    "sv": "Sändningstid",
+    "no": "Sendetid",
+    "es": "Horario",
+    "da": "Sendetid",
+    "ru": "Время эфира",
+    "pl": "Godziny emisji",
+    "ko": "방송 시간",
+    "ar": "وقت البث"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/time.svg"
+}

@@ -1,0 +1,1125 @@
+{
+  "triggers": [
+    {
+      "id": "channel_changed",
+      "title": {
+        "en": "The channel changed",
+        "nl": "De zender veranderde",
+        "de": "Der Sender hat sich geändert",
+        "fr": "La chaîne a changé",
+        "it": "Il canale è cambiato",
+        "sv": "Kanalen ändrades",
+        "no": "Kanalen ble endret",
+        "es": "El canal cambió",
+        "da": "Kanalen blev skiftet",
+        "ru": "Канал изменился",
+        "pl": "Kanał się zmienił",
+        "ko": "채널이 변경됨",
+        "ar": "تغيّرت القناة"
+      },
+      "tokens": [
+        {
+          "name": "channel",
+          "type": "string",
+          "title": {
+            "en": "Channel",
+            "nl": "Zender",
+            "de": "Sender",
+            "fr": "Chaîne",
+            "it": "Canale",
+            "sv": "Kanal",
+            "no": "Kanal",
+            "es": "Canal",
+            "da": "Kanal",
+            "ru": "Канал",
+            "pl": "Kanał",
+            "ko": "채널",
+            "ar": "القناة"
+          },
+          "example": "VRT 1"
+        },
+        {
+          "name": "number",
+          "type": "number",
+          "title": {
+            "en": "Channel number",
+            "nl": "Zendernummer",
+            "de": "Sendernummer",
+            "fr": "Numéro de chaîne",
+            "it": "Numero canale",
+            "sv": "Kanalnummer",
+            "no": "Kanalnummer",
+            "es": "Número de canal",
+            "da": "Kanalnummer",
+            "ru": "Номер канала",
+            "pl": "Numer kanału",
+            "ko": "채널 번호",
+            "ar": "رقم القناة"
+          },
+          "example": 1
+        },
+        {
+          "name": "program",
+          "type": "string",
+          "title": {
+            "en": "Program",
+            "nl": "Programma",
+            "de": "Sendung",
+            "fr": "Programme",
+            "it": "Programma",
+            "sv": "Program",
+            "no": "Program",
+            "es": "Programa",
+            "da": "Program",
+            "ru": "Передача",
+            "pl": "Program",
+            "ko": "프로그램",
+            "ar": "البرنامج"
+          },
+          "example": "Het Journaal"
+        }
+      ]
+    },
+    {
+      "id": "program_changed",
+      "title": {
+        "en": "A new program started",
+        "nl": "Een nieuw programma begon",
+        "de": "Eine neue Sendung hat begonnen",
+        "fr": "Un nouveau programme a commencé",
+        "it": "È iniziato un nuovo programma",
+        "sv": "Ett nytt program började",
+        "no": "Et nytt program startet",
+        "es": "Empezó un programa nuevo",
+        "da": "Et nyt program begyndte",
+        "ru": "Началась новая передача",
+        "pl": "Rozpoczął się nowy program",
+        "ko": "새 프로그램이 시작됨",
+        "ar": "بدأ برنامج جديد"
+      },
+      "tokens": [
+        {
+          "name": "program",
+          "type": "string",
+          "title": {
+            "en": "Program",
+            "nl": "Programma",
+            "de": "Sendung",
+            "fr": "Programme",
+            "it": "Programma",
+            "sv": "Program",
+            "no": "Program",
+            "es": "Programa",
+            "da": "Program",
+            "ru": "Передача",
+            "pl": "Program",
+            "ko": "프로그램",
+            "ar": "البرنامج"
+          },
+          "example": "Het Journaal"
+        },
+        {
+          "name": "episode",
+          "type": "string",
+          "title": {
+            "en": "Episode",
+            "nl": "Aflevering",
+            "de": "Folge",
+            "fr": "Épisode",
+            "it": "Episodio",
+            "sv": "Avsnitt",
+            "no": "Episode",
+            "es": "Episodio",
+            "da": "Afsnit",
+            "ru": "Эпизод",
+            "pl": "Odcinek",
+            "ko": "에피소드",
+            "ar": "الحلقة"
+          },
+          "example": "Aflevering 3"
+        },
+        {
+          "name": "channel",
+          "type": "string",
+          "title": {
+            "en": "Channel",
+            "nl": "Zender",
+            "de": "Sender",
+            "fr": "Chaîne",
+            "it": "Canale",
+            "sv": "Kanal",
+            "no": "Kanal",
+            "es": "Canal",
+            "da": "Kanal",
+            "ru": "Канал",
+            "pl": "Kanał",
+            "ko": "채널",
+            "ar": "القناة"
+          },
+          "example": "VRT 1"
+        }
+      ]
+    },
+    {
+      "id": "app_opened",
+      "title": {
+        "en": "An app was opened",
+        "nl": "Er werd een app geopend",
+        "de": "Eine App wurde geöffnet",
+        "fr": "Une application a été ouverte",
+        "it": "È stata aperta un'app",
+        "sv": "En app öppnades",
+        "no": "En app ble åpnet",
+        "es": "Se abrió una aplicación",
+        "da": "En app blev åbnet",
+        "ru": "Открыто приложение",
+        "pl": "Otwarto aplikację",
+        "ko": "앱이 열림",
+        "ar": "تم فتح تطبيق"
+      },
+      "tokens": [
+        {
+          "name": "app",
+          "type": "string",
+          "title": {
+            "en": "App",
+            "nl": "App",
+            "de": "App",
+            "fr": "Application",
+            "it": "App",
+            "sv": "App",
+            "no": "App",
+            "es": "Aplicación",
+            "da": "App",
+            "ru": "Приложение",
+            "pl": "Aplikacja",
+            "ko": "앱",
+            "ar": "تطبيق"
+          },
+          "example": "Netflix"
+        }
+      ]
+    },
+    {
+      "id": "status_changed",
+      "title": {
+        "en": "The status changed",
+        "nl": "De status veranderde",
+        "de": "Der Status hat sich geändert",
+        "fr": "Le statut a changé",
+        "it": "Lo stato è cambiato",
+        "sv": "Statusen ändrades",
+        "no": "Statusen ble endret",
+        "es": "El estado cambió",
+        "da": "Status blev ændret",
+        "ru": "Статус изменился",
+        "pl": "Stan się zmienił",
+        "ko": "상태가 변경됨",
+        "ar": "تغيّرت الحالة"
+      },
+      "tokens": [
+        {
+          "name": "status",
+          "type": "string",
+          "title": {
+            "en": "Status",
+            "nl": "Status",
+            "de": "Status",
+            "fr": "Statut",
+            "it": "Stato",
+            "sv": "Status",
+            "no": "Status",
+            "es": "Estado",
+            "da": "Status",
+            "ru": "Статус",
+            "pl": "Stan",
+            "ko": "상태",
+            "ar": "الحالة"
+          },
+          "example": "Standby"
+        }
+      ]
+    },
+    {
+      "id": "came_online",
+      "title": {
+        "en": "The TV-box came online",
+        "nl": "De TV-box kwam online",
+        "de": "Die TV-Box ist online gegangen",
+        "fr": "La box TV s'est connectée",
+        "it": "Il TV-box è tornato online",
+        "sv": "TV-boxen kom online",
+        "no": "TV-boksen ble tilkoblet",
+        "es": "El decodificador se conectó",
+        "da": "TV-boksen kom online",
+        "ru": "Приставка появилась в сети",
+        "pl": "Dekoder jest online",
+        "ko": "TV-box가 온라인 상태가 됨",
+        "ar": "أصبح جهاز التلفاز متصلًا"
+      },
+      "hint": {
+        "en": "Online means on or in standby. A box in eco standby counts as offline.",
+        "nl": "Online betekent aan of in stand-by. Een box in eco-stand-by telt als offline.",
+        "de": "Online heißt eingeschaltet oder im Standby. Eine Box im Öko-Standby gilt als offline.",
+        "fr": "En ligne signifie allumée ou en veille. Une box en veille éco compte comme hors ligne.",
+        "it": "Online significa acceso o in standby. Un box in standby eco conta come offline.",
+        "sv": "Online betyder på eller i viloläge. En box i eko-viloläge räknas som offline.",
+        "no": "Tilkoblet betyr på eller i hvilemodus. En boks i øko-hvilemodus regnes som frakoblet.",
+        "es": "Conectado significa encendido o en espera. Un decodificador en espera eco cuenta como desconectado.",
+        "da": "Online betyder tændt eller i standby. En boks i øko-standby tæller som offline.",
+        "ru": "В сети — значит включена или в режиме ожидания. Приставка в эко-ожидании считается не в сети.",
+        "pl": "Online oznacza włączony lub w czuwaniu. Dekoder w czuwaniu eko liczy się jako offline.",
+        "ko": "온라인은 켜짐 또는 대기 상태를 뜻합니다. 절전 대기 중인 박스는 오프라인으로 간주됩니다.",
+        "ar": "متصل يعني قيد التشغيل أو في وضع الاستعداد. يُعدّ الجهاز في وضع الاستعداد الاقتصادي غير متصل."
+      }
+    },
+    {
+      "id": "went_offline",
+      "title": {
+        "en": "The TV-box went offline",
+        "nl": "De TV-box ging offline",
+        "de": "Die TV-Box ist offline gegangen",
+        "fr": "La box TV s'est déconnectée",
+        "it": "Il TV-box è andato offline",
+        "sv": "TV-boxen gick offline",
+        "no": "TV-boksen ble frakoblet",
+        "es": "El decodificador se desconectó",
+        "da": "TV-boksen gik offline",
+        "ru": "Приставка вышла из сети",
+        "pl": "Dekoder przeszedł w tryb offline",
+        "ko": "TV-box가 오프라인 상태가 됨",
+        "ar": "أصبح جهاز التلفاز غير متصل"
+      },
+      "hint": {
+        "en": "Online means on or in standby. A box in eco standby counts as offline.",
+        "nl": "Online betekent aan of in stand-by. Een box in eco-stand-by telt als offline.",
+        "de": "Online heißt eingeschaltet oder im Standby. Eine Box im Öko-Standby gilt als offline.",
+        "fr": "En ligne signifie allumée ou en veille. Une box en veille éco compte comme hors ligne.",
+        "it": "Online significa acceso o in standby. Un box in standby eco conta come offline.",
+        "sv": "Online betyder på eller i viloläge. En box i eko-viloläge räknas som offline.",
+        "no": "Tilkoblet betyr på eller i hvilemodus. En boks i øko-hvilemodus regnes som frakoblet.",
+        "es": "Conectado significa encendido o en espera. Un decodificador en espera eco cuenta como desconectado.",
+        "da": "Online betyder tændt eller i standby. En boks i øko-standby tæller som offline.",
+        "ru": "В сети — значит включена или в режиме ожидания. Приставка в эко-ожидании считается не в сети.",
+        "pl": "Online oznacza włączony lub w czuwaniu. Dekoder w czuwaniu eko liczy się jako offline.",
+        "ko": "온라인은 켜짐 또는 대기 상태를 뜻합니다. 절전 대기 중인 박스는 오프라인으로 간주됩니다.",
+        "ar": "متصل يعني قيد التشغيل أو في وضع الاستعداد. يُعدّ الجهاز في وضع الاستعداد الاقتصادي غير متصل."
+      }
+    }
+  ],
+  "conditions": [
+    {
+      "id": "watching_channel",
+      "title": {
+        "en": "Is watching a channel",
+        "nl": "Kijkt naar een zender",
+        "de": "Zeigt einen Sender",
+        "fr": "Affiche une chaîne",
+        "it": "Sta guardando un canale",
+        "sv": "Visar en kanal",
+        "no": "Viser en kanal",
+        "es": "Está viendo un canal",
+        "da": "Viser en kanal",
+        "ru": "Показывает канал",
+        "pl": "Pokazuje kanał",
+        "ko": "채널 시청 중",
+        "ar": "يعرض قناة"
+      },
+      "titleFormatted": {
+        "en": "!{{Is|Is not}} watching [[channel]]",
+        "nl": "!{{Kijkt|Kijkt niet}} naar [[channel]]",
+        "de": "!{{Zeigt|Zeigt nicht}} [[channel]]",
+        "fr": "!{{Affiche|N'affiche pas}} [[channel]]",
+        "it": "!{{Sta|Non sta}} guardando [[channel]]",
+        "sv": "!{{Visar|Visar inte}} [[channel]]",
+        "no": "!{{Viser|Viser ikke}} [[channel]]",
+        "es": "!{{Está|No está}} viendo [[channel]]",
+        "da": "!{{Viser|Viser ikke}} [[channel]]",
+        "ru": "!{{Показывает|Не показывает}} [[channel]]",
+        "pl": "!{{Pokazuje|Nie pokazuje}} [[channel]]",
+        "ko": "[[channel]] 시청 !{{중|중이 아님}}",
+        "ar": "!{{يعرض|لا يعرض}} [[channel]]"
+      },
+      "args": [
+        {
+          "type": "autocomplete",
+          "name": "channel",
+          "placeholder": {
+            "en": "Channel",
+            "nl": "Zender",
+            "de": "Sender",
+            "fr": "Chaîne",
+            "it": "Canale",
+            "sv": "Kanal",
+            "no": "Kanal",
+            "es": "Canal",
+            "da": "Kanal",
+            "ru": "Канал",
+            "pl": "Kanał",
+            "ko": "채널",
+            "ar": "القناة"
+          }
+        }
+      ]
+    },
+    {
+      "id": "status_is",
+      "title": {
+        "en": "Status is",
+        "nl": "Status is",
+        "de": "Status ist",
+        "fr": "Le statut est",
+        "it": "Lo stato è",
+        "sv": "Status är",
+        "no": "Status er",
+        "es": "El estado es",
+        "da": "Status er",
+        "ru": "Статус равен",
+        "pl": "Stan to",
+        "ko": "상태",
+        "ar": "الحالة هي"
+      },
+      "titleFormatted": {
+        "en": "Status !{{is|is not}} [[status]]",
+        "nl": "Status !{{is|is niet}} [[status]]",
+        "de": "Status !{{ist|ist nicht}} [[status]]",
+        "fr": "Le statut !{{est|n'est pas}} [[status]]",
+        "it": "Lo stato !{{è|non è}} [[status]]",
+        "sv": "Status !{{är|är inte}} [[status]]",
+        "no": "Status !{{er|er ikke}} [[status]]",
+        "es": "El estado !{{es|no es}} [[status]]",
+        "da": "Status !{{er|er ikke}} [[status]]",
+        "ru": "Статус !{{равен|не равен}} [[status]]",
+        "pl": "Stan !{{to|to nie}} [[status]]",
+        "ko": "상태가 [[status]] !{{임|이 아님}}",
+        "ar": "الحالة !{{هي|ليست}} [[status]]"
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "status",
+          "values": [
+            {
+              "id": "running",
+              "label": {
+                "en": "On",
+                "nl": "Aan",
+                "de": "Ein",
+                "fr": "Allumée",
+                "it": "Accesa",
+                "sv": "På",
+                "no": "På",
+                "es": "Encendido",
+                "da": "Tændt",
+                "ru": "Включена",
+                "pl": "Włączony",
+                "ko": "켜짐",
+                "ar": "قيد التشغيل"
+              }
+            },
+            {
+              "id": "standby",
+              "label": {
+                "en": "Standby",
+                "nl": "Stand-by",
+                "de": "Standby",
+                "fr": "Veille",
+                "it": "Standby",
+                "sv": "Viloläge",
+                "no": "Hvilemodus",
+                "es": "En espera",
+                "da": "Standby",
+                "ru": "Ожидание",
+                "pl": "Czuwanie",
+                "ko": "대기",
+                "ar": "وضع الاستعداد"
+              }
+            },
+            {
+              "id": "network_standby",
+              "label": {
+                "en": "Eco standby",
+                "nl": "Eco-stand-by",
+                "de": "Öko-Standby",
+                "fr": "Veille éco",
+                "it": "Standby eco",
+                "sv": "Eko-viloläge",
+                "no": "Øko-hvilemodus",
+                "es": "Espera eco",
+                "da": "Øko-standby",
+                "ru": "Эко-ожидание",
+                "pl": "Czuwanie eko",
+                "ko": "절전 대기",
+                "ar": "استعداد اقتصادي"
+              }
+            },
+            {
+              "id": "offline",
+              "label": {
+                "en": "Offline",
+                "nl": "Offline",
+                "de": "Offline",
+                "fr": "Hors ligne",
+                "it": "Offline",
+                "sv": "Offline",
+                "no": "Frakoblet",
+                "es": "Desconectado",
+                "da": "Offline",
+                "ru": "Не в сети",
+                "pl": "Offline",
+                "ko": "오프라인",
+                "ar": "غير متصل"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "app_is_open",
+      "title": {
+        "en": "An app is open",
+        "nl": "Er is een app open",
+        "de": "Eine App ist geöffnet",
+        "fr": "Une application est ouverte",
+        "it": "Un'app è aperta",
+        "sv": "En app är öppen",
+        "no": "En app er åpen",
+        "es": "Una aplicación está abierta",
+        "da": "En app er åben",
+        "ru": "Приложение открыто",
+        "pl": "Aplikacja jest otwarta",
+        "ko": "앱이 열려 있음",
+        "ar": "التطبيق مفتوح"
+      },
+      "titleFormatted": {
+        "en": "An app !{{is|is not}} open",
+        "nl": "Er !{{is een|is geen}} app open",
+        "de": "Eine App !{{ist|ist nicht}} geöffnet",
+        "fr": "Une application !{{est|n'est pas}} ouverte",
+        "it": "Un'app !{{è|non è}} aperta",
+        "sv": "En app !{{är|är inte}} öppen",
+        "no": "En app !{{er|er ikke}} åpen",
+        "es": "Una aplicación !{{está|no está}} abierta",
+        "da": "En app !{{er|er ikke}} åben",
+        "ru": "Приложение !{{открыто|не открыто}}",
+        "pl": "Aplikacja !{{jest|nie jest}} otwarta",
+        "ko": "앱이 !{{열려 있음|열려 있지 않음}}",
+        "ar": "التطبيق !{{مفتوح|غير مفتوح}}"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "set_channel",
+      "title": {
+        "en": "Switch to a channel",
+        "nl": "Schakel naar een zender",
+        "de": "Auf einen Sender umschalten",
+        "fr": "Passer sur une chaîne",
+        "it": "Passa a un canale",
+        "sv": "Byt till en kanal",
+        "no": "Bytt til en kanal",
+        "es": "Cambiar a un canal",
+        "da": "Skift til en kanal",
+        "ru": "Переключить на канал",
+        "pl": "Przełącz na kanał",
+        "ko": "채널로 전환",
+        "ar": "التبديل إلى قناة"
+      },
+      "titleFormatted": {
+        "en": "Switch to [[channel]]",
+        "nl": "Schakel naar [[channel]]",
+        "de": "Auf [[channel]] umschalten",
+        "fr": "Passer sur [[channel]]",
+        "it": "Passa a [[channel]]",
+        "sv": "Byt till [[channel]]",
+        "no": "Bytt til [[channel]]",
+        "es": "Cambiar a [[channel]]",
+        "da": "Skift til [[channel]]",
+        "ru": "Переключить на [[channel]]",
+        "pl": "Przełącz na [[channel]]",
+        "ko": "[[channel]](으)로 전환",
+        "ar": "التبديل إلى [[channel]]"
+      },
+      "args": [
+        {
+          "type": "autocomplete",
+          "name": "channel",
+          "placeholder": {
+            "en": "Channel",
+            "nl": "Zender",
+            "de": "Sender",
+            "fr": "Chaîne",
+            "it": "Canale",
+            "sv": "Kanal",
+            "no": "Kanal",
+            "es": "Canal",
+            "da": "Kanal",
+            "ru": "Канал",
+            "pl": "Kanał",
+            "ko": "채널",
+            "ar": "القناة"
+          }
+        }
+      ]
+    },
+    {
+      "id": "set_channel_number",
+      "title": {
+        "en": "Switch to a channel number",
+        "nl": "Schakel naar een zendernummer",
+        "de": "Auf eine Sendernummer umschalten",
+        "fr": "Passer sur un numéro de chaîne",
+        "it": "Passa a un numero di canale",
+        "sv": "Byt till ett kanalnummer",
+        "no": "Bytt til et kanalnummer",
+        "es": "Cambiar a un número de canal",
+        "da": "Skift til et kanalnummer",
+        "ru": "Переключить на номер канала",
+        "pl": "Przełącz na numer kanału",
+        "ko": "채널 번호로 전환",
+        "ar": "التبديل إلى رقم قناة"
+      },
+      "titleFormatted": {
+        "en": "Switch to channel number [[number]]",
+        "nl": "Schakel naar zendernummer [[number]]",
+        "de": "Auf Sendernummer [[number]] umschalten",
+        "fr": "Passer sur la chaîne numéro [[number]]",
+        "it": "Passa al canale numero [[number]]",
+        "sv": "Byt till kanalnummer [[number]]",
+        "no": "Bytt til kanalnummer [[number]]",
+        "es": "Cambiar al canal número [[number]]",
+        "da": "Skift til kanalnummer [[number]]",
+        "ru": "Переключить на канал номер [[number]]",
+        "pl": "Przełącz na kanał numer [[number]]",
+        "ko": "채널 번호 [[number]](으)로 전환",
+        "ar": "التبديل إلى القناة رقم [[number]]"
+      },
+      "args": [
+        {
+          "type": "number",
+          "name": "number",
+          "min": 1,
+          "max": 9999,
+          "step": 1,
+          "placeholder": {
+            "en": "Channel number",
+            "nl": "Zendernummer",
+            "de": "Sendernummer",
+            "fr": "Numéro de chaîne",
+            "it": "Numero canale",
+            "sv": "Kanalnummer",
+            "no": "Kanalnummer",
+            "es": "Número de canal",
+            "da": "Kanalnummer",
+            "ru": "Номер канала",
+            "pl": "Numer kanału",
+            "ko": "채널 번호",
+            "ar": "رقم القناة"
+          }
+        }
+      ]
+    },
+    {
+      "id": "switch_to_program",
+      "title": {
+        "en": "Switch to the channel showing a program",
+        "nl": "Schakel naar de zender waar een programma speelt",
+        "de": "Auf den Sender mit einer Sendung umschalten",
+        "fr": "Passer sur la chaîne qui diffuse un programme",
+        "it": "Passa al canale che trasmette un programma",
+        "sv": "Byt till kanalen som visar ett program",
+        "no": "Bytt til kanalen som viser et program",
+        "es": "Cambiar al canal que emite un programa",
+        "da": "Skift til kanalen, der viser et program",
+        "ru": "Переключить на канал с передачей",
+        "pl": "Przełącz na kanał z programem",
+        "ko": "프로그램 방송 채널로 전환",
+        "ar": "التبديل إلى القناة التي تعرض برنامجًا"
+      },
+      "titleFormatted": {
+        "en": "Switch to the channel where [[title]] is on now",
+        "nl": "Schakel naar de zender waar [[title]] nu speelt",
+        "de": "Auf den Sender umschalten, auf dem [[title]] gerade läuft",
+        "fr": "Passer sur la chaîne où [[title]] passe maintenant",
+        "it": "Passa al canale dove ora va in onda [[title]]",
+        "sv": "Byt till kanalen där [[title]] visas nu",
+        "no": "Bytt til kanalen der [[title]] går nå",
+        "es": "Cambiar al canal donde se emite ahora [[title]]",
+        "da": "Skift til kanalen, hvor [[title]] kører nu",
+        "ru": "Переключить на канал, где сейчас идёт [[title]]",
+        "pl": "Przełącz na kanał, na którym leci teraz [[title]]",
+        "ko": "지금 [[title]]을(를) 방송하는 채널로 전환",
+        "ar": "التبديل إلى القناة التي تعرض [[title]] الآن"
+      },
+      "hint": {
+        "en": "Searches the TV guide; with several matches the lowest channel number wins.",
+        "nl": "Zoekt in de tv-gids; bij meerdere treffers wint het laagste zendernummer.",
+        "de": "Sucht im TV-Programm; bei mehreren Treffern gewinnt die niedrigste Sendernummer.",
+        "fr": "Cherche dans le guide TV ; s'il y a plusieurs résultats, le plus petit numéro de chaîne l'emporte.",
+        "it": "Cerca nella guida TV; con più risultati vince il numero di canale più basso.",
+        "sv": "Söker i TV-guiden; vid flera träffar vinner lägsta kanalnummer.",
+        "no": "Søker i TV-guiden; ved flere treff vinner laveste kanalnummer.",
+        "es": "Busca en la guía de TV; si hay varias coincidencias, gana el número de canal más bajo.",
+        "da": "Søger i tv-guiden; ved flere hits vinder det laveste kanalnummer.",
+        "ru": "Ищет в телегиде; при нескольких совпадениях выбирается наименьший номер канала.",
+        "pl": "Przeszukuje przewodnik TV; przy kilku wynikach wygrywa najniższy numer kanału.",
+        "ko": "TV 가이드에서 검색하며, 여러 개가 일치하면 가장 낮은 채널 번호가 선택됩니다.",
+        "ar": "يبحث في دليل البرامج؛ وعند وجود عدة نتائج تُختار القناة ذات الرقم الأصغر."
+      },
+      "args": [
+        {
+          "type": "text",
+          "name": "title",
+          "placeholder": {
+            "en": "Title",
+            "nl": "Titel",
+            "de": "Titel",
+            "fr": "Titre",
+            "it": "Titolo",
+            "sv": "Titel",
+            "no": "Tittel",
+            "es": "Título",
+            "da": "Titel",
+            "ru": "Название",
+            "pl": "Tytuł",
+            "ko": "제목",
+            "ar": "العنوان"
+          }
+        }
+      ]
+    },
+    {
+      "id": "play_recording",
+      "title": {
+        "en": "Play a recording",
+        "nl": "Speel een opname af",
+        "de": "Eine Aufnahme abspielen",
+        "fr": "Lire un enregistrement",
+        "it": "Riproduci una registrazione",
+        "sv": "Spela upp en inspelning",
+        "no": "Spill av et opptak",
+        "es": "Reproducir una grabación",
+        "da": "Afspil en optagelse",
+        "ru": "Воспроизвести запись",
+        "pl": "Odtwórz nagranie",
+        "ko": "녹화 재생",
+        "ar": "تشغيل تسجيل"
+      },
+      "titleFormatted": {
+        "en": "Play recording [[recording]]",
+        "nl": "Speel opname [[recording]] af",
+        "de": "Aufnahme [[recording]] abspielen",
+        "fr": "Lire l'enregistrement [[recording]]",
+        "it": "Riproduci la registrazione [[recording]]",
+        "sv": "Spela upp inspelningen [[recording]]",
+        "no": "Spill av opptaket [[recording]]",
+        "es": "Reproducir la grabación [[recording]]",
+        "da": "Afspil optagelsen [[recording]]",
+        "ru": "Воспроизвести запись [[recording]]",
+        "pl": "Odtwórz nagranie [[recording]]",
+        "ko": "[[recording]] 녹화 재생",
+        "ar": "تشغيل التسجيل [[recording]]"
+      },
+      "hint": {
+        "en": "For a series, the newest episode is played.",
+        "nl": "Bij een reeks wordt de nieuwste aflevering afgespeeld.",
+        "de": "Bei einer Serie wird die neueste Folge abgespielt.",
+        "fr": "Pour une série, le dernier épisode est lu.",
+        "it": "Per una serie viene riprodotto l'episodio più recente.",
+        "sv": "För en serie spelas det senaste avsnittet.",
+        "no": "For en serie spilles den nyeste episoden.",
+        "es": "En una serie se reproduce el episodio más reciente.",
+        "da": "For en serie afspilles det nyeste afsnit.",
+        "ru": "Для сериала воспроизводится последний эпизод.",
+        "pl": "W przypadku serialu odtwarzany jest najnowszy odcinek.",
+        "ko": "시리즈는 최신 에피소드를 재생합니다.",
+        "ar": "في المسلسلات تُشغَّل أحدث حلقة."
+      },
+      "args": [
+        {
+          "type": "autocomplete",
+          "name": "recording",
+          "placeholder": {
+            "en": "Recording",
+            "nl": "Opname",
+            "de": "Aufnahme",
+            "fr": "Enregistrement",
+            "it": "Registrazione",
+            "sv": "Inspelning",
+            "no": "Opptak",
+            "es": "Grabación",
+            "da": "Optagelse",
+            "ru": "Запись",
+            "pl": "Nagranie",
+            "ko": "녹화",
+            "ar": "التسجيل"
+          }
+        }
+      ]
+    },
+    {
+      "id": "send_key",
+      "title": {
+        "en": "Press a remote key",
+        "nl": "Druk op een toets van de afstandsbediening",
+        "de": "Eine Fernbedienungstaste drücken",
+        "fr": "Appuyer sur une touche de la télécommande",
+        "it": "Premi un tasto del telecomando",
+        "sv": "Tryck på en fjärrkontrollknapp",
+        "no": "Trykk på en fjernkontrolltast",
+        "es": "Pulsar una tecla del mando",
+        "da": "Tryk på en fjernbetjeningstast",
+        "ru": "Нажать кнопку пульта",
+        "pl": "Naciśnij przycisk pilota",
+        "ko": "리모컨 키 누르기",
+        "ar": "الضغط على زر في جهاز التحكم"
+      },
+      "titleFormatted": {
+        "en": "Press [[key]]",
+        "nl": "Druk op [[key]]",
+        "de": "[[key]] drücken",
+        "fr": "Appuyer sur [[key]]",
+        "it": "Premi [[key]]",
+        "sv": "Tryck på [[key]]",
+        "no": "Trykk på [[key]]",
+        "es": "Pulsar [[key]]",
+        "da": "Tryk på [[key]]",
+        "ru": "Нажать [[key]]",
+        "pl": "Naciśnij [[key]]",
+        "ko": "[[key]] 누르기",
+        "ar": "الضغط على [[key]]"
+      },
+      "args": [
+        {
+          "type": "autocomplete",
+          "name": "key",
+          "placeholder": {
+            "en": "Key",
+            "nl": "Toets",
+            "de": "Taste",
+            "fr": "Touche",
+            "it": "Tasto",
+            "sv": "Knapp",
+            "no": "Tast",
+            "es": "Tecla",
+            "da": "Tast",
+            "ru": "Кнопка",
+            "pl": "Przycisk",
+            "ko": "키",
+            "ar": "الزر"
+          }
+        }
+      ]
+    },
+    {
+      "id": "send_keys",
+      "title": {
+        "en": "Press several keys",
+        "nl": "Druk op meerdere toetsen",
+        "de": "Mehrere Tasten drücken",
+        "fr": "Appuyer sur plusieurs touches",
+        "it": "Premi più tasti",
+        "sv": "Tryck på flera knappar",
+        "no": "Trykk på flere taster",
+        "es": "Pulsar varias teclas",
+        "da": "Tryk på flere taster",
+        "ru": "Нажать несколько кнопок",
+        "pl": "Naciśnij kilka przycisków",
+        "ko": "여러 키 누르기",
+        "ar": "الضغط على عدة أزرار"
+      },
+      "titleFormatted": {
+        "en": "Press the keys [[keys]]",
+        "nl": "Druk op de toetsen [[keys]]",
+        "de": "Die Tasten [[keys]] drücken",
+        "fr": "Appuyer sur les touches [[keys]]",
+        "it": "Premi i tasti [[keys]]",
+        "sv": "Tryck på knapparna [[keys]]",
+        "no": "Trykk på tastene [[keys]]",
+        "es": "Pulsar las teclas [[keys]]",
+        "da": "Tryk på tasterne [[keys]]",
+        "ru": "Нажать кнопки [[keys]]",
+        "pl": "Naciśnij przyciski [[keys]]",
+        "ko": "[[keys]] 키 누르기",
+        "ar": "الضغط على الأزرار [[keys]]"
+      },
+      "hint": {
+        "en": "Separate keys with a space or comma, e.g. Guide ArrowDown Enter or 1 0 Enter.",
+        "nl": "Scheid toetsen met een spatie of komma, bv. Guide ArrowDown Enter of 1 0 Enter.",
+        "de": "Tasten mit Leerzeichen oder Komma trennen, z. B. Guide ArrowDown Enter oder 1 0 Enter.",
+        "fr": "Séparez les touches par un espace ou une virgule, p. ex. Guide ArrowDown Enter ou 1 0 Enter.",
+        "it": "Separa i tasti con uno spazio o una virgola, ad es. Guide ArrowDown Enter o 1 0 Enter.",
+        "sv": "Skilj knappar åt med mellanslag eller komma, t.ex. Guide ArrowDown Enter eller 1 0 Enter.",
+        "no": "Skill tastene med mellomrom eller komma, f.eks. Guide ArrowDown Enter eller 1 0 Enter.",
+        "es": "Separa las teclas con un espacio o una coma, p. ej. Guide ArrowDown Enter o 1 0 Enter.",
+        "da": "Adskil tasterne med mellemrum eller komma, f.eks. Guide ArrowDown Enter eller 1 0 Enter.",
+        "ru": "Разделяйте кнопки пробелом или запятой, например Guide ArrowDown Enter или 1 0 Enter.",
+        "pl": "Oddzielaj przyciski spacją lub przecinkiem, np. Guide ArrowDown Enter lub 1 0 Enter.",
+        "ko": "키는 공백이나 쉼표로 구분하세요. 예: Guide ArrowDown Enter 또는 1 0 Enter.",
+        "ar": "افصل الأزرار بمسافة أو فاصلة، مثل Guide ArrowDown Enter أو 1 0 Enter."
+      },
+      "args": [
+        {
+          "type": "text",
+          "name": "keys",
+          "placeholder": {
+            "en": "Guide ArrowDown Enter"
+          }
+        }
+      ]
+    },
+    {
+      "id": "record",
+      "title": {
+        "en": "Record the current program",
+        "nl": "Neem het huidige programma op",
+        "de": "Aktuelle Sendung aufnehmen",
+        "fr": "Enregistrer le programme en cours",
+        "it": "Registra il programma in corso",
+        "sv": "Spela in det aktuella programmet",
+        "no": "Ta opp gjeldende program",
+        "es": "Grabar el programa actual",
+        "da": "Optag det aktuelle program",
+        "ru": "Записать текущую передачу",
+        "pl": "Nagraj bieżący program",
+        "ko": "현재 프로그램 녹화",
+        "ar": "تسجيل البرنامج الحالي"
+      },
+      "hint": {
+        "en": "The box shows a confirmation on the TV.",
+        "nl": "De box toont een bevestiging op de tv.",
+        "de": "Die Box zeigt eine Bestätigung auf dem Fernseher.",
+        "fr": "La box affiche une confirmation à l'écran.",
+        "it": "Il box mostra una conferma sulla TV.",
+        "sv": "Boxen visar en bekräftelse på tv:n.",
+        "no": "Boksen viser en bekreftelse på TV-en.",
+        "es": "El decodificador muestra una confirmación en la tele.",
+        "da": "Boksen viser en bekræftelse på tv'et.",
+        "ru": "Приставка покажет подтверждение на экране.",
+        "pl": "Dekoder wyświetli potwierdzenie na ekranie.",
+        "ko": "박스가 TV에 확인 메시지를 표시합니다.",
+        "ar": "يعرض الجهاز تأكيدًا على التلفاز."
+      }
+    },
+    {
+      "id": "media_control",
+      "title": {
+        "en": "Playback control",
+        "nl": "Afspeelbediening",
+        "de": "Wiedergabesteuerung",
+        "fr": "Contrôle de lecture",
+        "it": "Controllo riproduzione",
+        "sv": "Uppspelningskontroll",
+        "no": "Avspillingskontroll",
+        "es": "Control de reproducción",
+        "da": "Afspilningskontrol",
+        "ru": "Управление воспроизведением",
+        "pl": "Sterowanie odtwarzaniem",
+        "ko": "재생 제어",
+        "ar": "التحكم في التشغيل"
+      },
+      "titleFormatted": {
+        "en": "Playback: [[command]]",
+        "nl": "Afspelen: [[command]]",
+        "de": "Wiedergabe: [[command]]",
+        "fr": "Lecture : [[command]]",
+        "it": "Riproduzione: [[command]]",
+        "sv": "Uppspelning: [[command]]",
+        "no": "Avspilling: [[command]]",
+        "es": "Reproducción: [[command]]",
+        "da": "Afspilning: [[command]]",
+        "ru": "Воспроизведение: [[command]]",
+        "pl": "Odtwarzanie: [[command]]",
+        "ko": "재생: [[command]]",
+        "ar": "التشغيل: [[command]]"
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "command",
+          "values": [
+            {
+              "id": "play",
+              "label": {
+                "en": "Play",
+                "nl": "Afspelen",
+                "de": "Wiedergabe",
+                "fr": "Lecture",
+                "it": "Play",
+                "sv": "Spela",
+                "no": "Spill",
+                "es": "Reproducir",
+                "da": "Afspil",
+                "ru": "Воспроизведение",
+                "pl": "Odtwórz",
+                "ko": "재생",
+                "ar": "تشغيل"
+              }
+            },
+            {
+              "id": "pause",
+              "label": {
+                "en": "Pause",
+                "nl": "Pauze",
+                "de": "Pause",
+                "fr": "Pause",
+                "it": "Pausa",
+                "sv": "Paus",
+                "no": "Pause",
+                "es": "Pausa",
+                "da": "Pause",
+                "ru": "Пауза",
+                "pl": "Pauza",
+                "ko": "일시정지",
+                "ar": "إيقاف مؤقت"
+              }
+            },
+            {
+              "id": "play_pause",
+              "label": {
+                "en": "Play/pause",
+                "nl": "Afspelen/pauze",
+                "de": "Wiedergabe/Pause",
+                "fr": "Lecture/pause",
+                "it": "Play/pausa",
+                "sv": "Spela/paus",
+                "no": "Spill/pause",
+                "es": "Reproducir/pausa",
+                "da": "Afspil/pause",
+                "ru": "Воспр./пауза",
+                "pl": "Odtwórz/pauza",
+                "ko": "재생/일시정지",
+                "ar": "تشغيل/إيقاف مؤقت"
+              }
+            },
+            {
+              "id": "stop",
+              "label": {
+                "en": "Stop",
+                "nl": "Stop",
+                "de": "Stopp",
+                "fr": "Stop",
+                "it": "Stop",
+                "sv": "Stopp",
+                "no": "Stopp",
+                "es": "Detener",
+                "da": "Stop",
+                "ru": "Стоп",
+                "pl": "Stop",
+                "ko": "정지",
+                "ar": "إيقاف"
+              }
+            },
+            {
+              "id": "rewind",
+              "label": {
+                "en": "Rewind",
+                "nl": "Terugspoelen",
+                "de": "Zurückspulen",
+                "fr": "Retour rapide",
+                "it": "Riavvolgi",
+                "sv": "Spola bakåt",
+                "no": "Spol tilbake",
+                "es": "Rebobinar",
+                "da": "Spol tilbage",
+                "ru": "Перемотка назад",
+                "pl": "Przewiń do tyłu",
+                "ko": "되감기",
+                "ar": "ترجيع"
+              }
+            },
+            {
+              "id": "fast_forward",
+              "label": {
+                "en": "Fast forward",
+                "nl": "Vooruitspoelen",
+                "de": "Vorspulen",
+                "fr": "Avance rapide",
+                "it": "Avanti veloce",
+                "sv": "Spola framåt",
+                "no": "Spol fremover",
+                "es": "Avance rápido",
+                "da": "Spol frem",
+                "ru": "Перемотка вперёд",
+                "pl": "Przewiń do przodu",
+                "ko": "빨리 감기",
+                "ar": "تقديم سريع"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "show_message",
+      "title": {
+        "en": "Show a message on the TV",
+        "nl": "Toon een bericht op de tv",
+        "de": "Eine Nachricht auf dem Fernseher anzeigen",
+        "fr": "Afficher un message sur la TV",
+        "it": "Mostra un messaggio sulla TV",
+        "sv": "Visa ett meddelande på tv:n",
+        "no": "Vis en melding på TV-en",
+        "es": "Mostrar un mensaje en la tele",
+        "da": "Vis en besked på tv'et",
+        "ru": "Показать сообщение на телевизоре",
+        "pl": "Pokaż wiadomość na telewizorze",
+        "ko": "TV에 메시지 표시",
+        "ar": "عرض رسالة على التلفاز"
+      },
+      "titleFormatted": {
+        "en": "Show [[message]] on the TV",
+        "nl": "Toon [[message]] op de tv",
+        "de": "[[message]] auf dem Fernseher anzeigen",
+        "fr": "Afficher [[message]] sur la TV",
+        "it": "Mostra [[message]] sulla TV",
+        "sv": "Visa [[message]] på tv:n",
+        "no": "Vis [[message]] på TV-en",
+        "es": "Mostrar [[message]] en la tele",
+        "da": "Vis [[message]] på tv'et",
+        "ru": "Показать [[message]] на телевизоре",
+        "pl": "Pokaż [[message]] na telewizorze",
+        "ko": "TV에 [[message]] 표시",
+        "ar": "عرض [[message]] على التلفاز"
+      },
+      "hint": {
+        "en": "Shows a short notice on the TV for about 10 seconds. Experimental: not every box shows it.",
+        "nl": "Toont ongeveer 10 seconden een korte melding op de tv. Experimenteel: niet elke box toont ze.",
+        "de": "Zeigt etwa 10 Sekunden lang einen kurzen Hinweis auf dem Fernseher. Experimentell: nicht jede Box zeigt ihn an.",
+        "fr": "Affiche un court message à l'écran pendant environ 10 secondes. Expérimental : toutes les box ne l'affichent pas.",
+        "it": "Mostra un breve avviso sulla TV per circa 10 secondi. Sperimentale: non tutti i box lo mostrano.",
+        "sv": "Visar ett kort meddelande på tv:n i cirka 10 sekunder. Experimentellt: alla boxar visar det inte.",
+        "no": "Viser en kort melding på TV-en i omtrent 10 sekunder. Eksperimentelt: ikke alle bokser viser den.",
+        "es": "Muestra un aviso breve en la tele durante unos 10 segundos. Experimental: no todos los decodificadores lo muestran.",
+        "da": "Viser en kort besked på tv'et i ca. 10 sekunder. Eksperimentelt: ikke alle bokse viser den.",
+        "ru": "Показывает короткое уведомление на экране около 10 секунд. Экспериментально: не все приставки его показывают.",
+        "pl": "Wyświetla krótki komunikat na ekranie przez około 10 sekund. Eksperymentalne: nie każdy dekoder go pokazuje.",
+        "ko": "TV에 약 10초간 짧은 알림을 표시합니다. 실험적 기능: 모든 박스에서 표시되지는 않습니다.",
+        "ar": "يعرض إشعارًا قصيرًا على التلفاز لمدة 10 ثوانٍ تقريبًا. ميزة تجريبية: لا تعرضه كل الأجهزة."
+      },
+      "args": [
+        {
+          "type": "text",
+          "name": "message",
+          "placeholder": {
+            "en": "Message",
+            "nl": "Bericht",
+            "de": "Nachricht",
+            "fr": "Message",
+            "it": "Messaggio",
+            "sv": "Meddelande",
+            "no": "Melding",
+            "es": "Mensaje",
+            "da": "Besked",
+            "ru": "Сообщение",
+            "pl": "Wiadomość",
+            "ko": "메시지",
+            "ar": "الرسالة"
+          }
+        }
+      ]
+    }
+  ]
+}

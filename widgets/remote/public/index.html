@@ -1,0 +1,249 @@
+<!doctype html>
+<html>
+<head>
+  <style>
+    :root { --gap: 8px; }
+    body { margin: 0; padding: var(--homey-su-2, 8px); font-family: var(--homey-font-family, sans-serif); color: var(--homey-text-color, inherit); }
+    .top { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #888; flex: none; }
+    .dot.running { background: #2a9d43; } .dot.standby, .dot.network_standby { background: #e6a100; } .dot.offline { background: #d9302c; }
+    .name { font-weight: 600; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .state { font-size: 12px; opacity: .7; }
+    .now { display: flex; gap: 10px; align-items: center; min-height: 64px; margin-bottom: 10px; }
+    .art { width: 96px; height: 54px; border-radius: 6px; background: rgba(127,127,127,.18) center/cover no-repeat; flex: none; }
+    .meta { min-width: 0; }
+    .ch { font-size: 13px; opacity: .8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .prog { font-weight: 600; font-size: 15px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .src { font-size: 11px; opacity: .6; }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); margin-bottom: var(--gap); }
+    .pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); margin-bottom: var(--gap); }
+    button { border: 0; border-radius: 10px; padding: 10px 0; font-size: 15px; background: rgba(127,127,127,.16); color: inherit; cursor: pointer; }
+    button:active { transform: scale(.96); background: rgba(127,127,127,.3); }
+    button.ok { background: var(--homey-color-highlight, #00c139); color: #fff; font-weight: 600; }
+    button.power.on { color: #2a9d43; } button.rec { color: #d9302c; }
+    select { width: 100%; padding: 8px; border-radius: 10px; border: 1px solid rgba(127,127,127,.3); background: transparent; color: inherit; font-size: 14px; }
+    .err { color: #d9302c; font-size: 12px; min-height: 14px; margin-top: 4px; }
+    .tabs { display: flex; gap: 6px; margin-bottom: 8px; }
+    .tabs button { flex: 1; padding: 7px 0; font-size: 13px; }
+    .tabs button.active { background: var(--homey-color-highlight, #00c139); color: #fff; }
+    #guide, #recs { display: none; max-height: 330px; overflow-y: auto; }
+    .poster { width: 54px; height: 40px; flex: none; border-radius: 4px; background: rgba(127,127,127,.2) center/cover no-repeat; }
+    .live { color: #d9302c; font-size: 10px; margin-right: 4px; }
+    .chev { opacity: .5; flex: none; }
+    .row { display: flex; gap: 8px; align-items: center; padding: 7px 4px; border-bottom: 1px solid rgba(127,127,127,.15); cursor: pointer; }
+    .row:active { background: rgba(127,127,127,.15); }
+    .row.on { background: rgba(0,193,57,.12); }
+    .logo { width: 40px; height: 28px; flex: none; background: center/contain no-repeat; }
+    .num { width: 26px; flex: none; font-size: 12px; opacity: .6; text-align: right; }
+    .info { min-width: 0; flex: 1; }
+    .t1 { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .t2 { font-size: 11px; opacity: .65; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bar { height: 3px; background: rgba(127,127,127,.25); border-radius: 2px; margin: 3px 0; }
+    .bar i { display: block; height: 100%; background: var(--homey-color-highlight, #00c139); border-radius: 2px; }
+  </style>
+</head>
+<body>
+  <div class="top"><span id="dot" class="dot"></span><span id="name" class="name">Telenet TV-box</span><span id="state" class="state"></span></div>
+  <div class="tabs"><button id="tabRemote" class="active"></button><button id="tabGuide"></button><button id="tabRecs"></button></div>
+  <div id="remote">
+  <div class="now">
+    <div id="art" class="art"></div>
+    <div class="meta"><div id="ch" class="ch"></div><div id="prog" class="prog"></div><div id="src" class="src"></div></div>
+  </div>
+  <div class="grid">
+    <button id="power" class="power" data-key="Power" title="Power">⏻</button>
+    <button data-key="ChannelDown" title="CH-">CH −</button>
+    <button data-key="ChannelUp" title="CH+">CH +</button>
+    <button data-key="Guide" title="Guide">☰</button>
+    <button data-key="MediaRewind" title="Rewind">⏪</button>
+    <button id="pp" data-key="MediaPlayPause" title="Play/Pause">⏯</button>
+    <button data-key="MediaFastForward" title="Fast forward">⏩</button>
+    <button class="rec" data-key="MediaRecord" title="Record">●</button>
+  </div>
+  <div class="pad">
+    <button data-key="Escape" title="Back">↩</button>
+    <button data-key="ArrowUp">▲</button>
+    <button data-key="MediaTopMenu" title="Menu">⌂</button>
+    <button data-key="ArrowLeft">◀</button>
+    <button class="ok" data-key="Enter">OK</button>
+    <button data-key="ArrowRight">▶</button>
+    <button data-key="Info" title="Info">ⓘ</button>
+    <button data-key="ArrowDown">▼</button>
+    <button data-key="TV" title="TV">TV</button>
+  </div>
+  <select id="channels"><option value="">…</option></select>
+  </div>
+  <div id="guide"></div>
+  <div id="recs"></div>
+  <div id="err" class="err"></div>
+
+<script type="text/javascript">
+  function onHomeyReady(Homey) {
+    // Report anything that goes wrong in the widget to the app log (settings page > Debuglog / terminal).
+    function report(kind, msg) {
+      try { Homey.api('POST', '/log', { message: kind + ': ' + String(msg).slice(0, 500) }).catch(function () {}); } catch (e) { /* ignore */ }
+    }
+    window.addEventListener('error', function (e) { report('error', (e.message || e) + ' @' + (e.filename || '').split('/').pop() + ':' + (e.lineno || '?')); });
+    window.addEventListener('unhandledrejection', function (e) { report('rejection', e.reason && e.reason.message ? e.reason.message : e.reason); });
+    var readyCalled = false;
+    function ready() {
+      if (readyCalled) return;
+      readyCalled = true;
+      Homey.ready({ height: document.body.scrollHeight + 8 });
+    }
+    try {
+      start(Homey, report);
+    } catch (e) {
+      report('init', e && e.stack ? e.stack : e);
+    }
+    ready();
+  }
+
+  function start(Homey, report) {
+    var settings = Homey.getSettings() || {};
+    var deviceId = settings.device && settings.device.id;
+    var $ = function (id) { return document.getElementById(id); };
+    var showErr = function (e) { $('err').textContent = e ? (e.message || String(e)) : ''; };
+    var q = function () { return deviceId ? '?device=' + encodeURIComponent(deviceId) : ''; };
+
+    var busy = false;
+    var fails = 0;
+    function refresh() {
+      // never stack requests (slow connection) and stay quiet while the dashboard is not visible
+      if (busy || document.hidden) return;
+      busy = true;
+      Homey.api('GET', '/state' + q()).then(function (s) {
+        busy = false;
+        if (fails >= 3) report('recovered', 'state OK again after ' + fails + ' failures');
+        fails = 0;
+        $('name').textContent = s.name;
+        $('state').textContent = s.statusLabel;
+        $('dot').className = 'dot ' + s.status;
+        $('ch').textContent = s.channel;
+        $('prog').textContent = s.program;
+        $('src').textContent = s.source;
+        $('art').style.backgroundImage = s.image ? 'url("' + s.image + '")' : 'none';
+        $('power').classList.toggle('on', s.status === 'running');
+        if (s.channelId) $('channels').value = s.channelId;
+        currentChannel = s.channelId;
+      }).catch(function (e) {
+        busy = false;
+        fails++;
+        if (fails === 3) report('state', (e && e.message) || e);
+        showErr(e);
+      });
+    }
+
+    Homey.api('GET', '/channels').then(function (list) {
+      var sel = $('channels');
+      sel.innerHTML = '<option value="">' + Homey.__('widget.choose_channel') + '</option>';
+      list.forEach(function (c) {
+        var o = document.createElement('option');
+        o.value = c.id;
+        o.textContent = (c.number ? c.number + '. ' : '') + c.name;
+        sel.appendChild(o);
+      });
+    }).catch(function () {});
+
+    $('channels').addEventListener('change', function () {
+      if (!this.value) return;
+      showErr();
+      Homey.api('POST', '/channel', { device: deviceId, channel: this.value }).then(function () { setTimeout(refresh, 2500); }).catch(showErr);
+    });
+
+    var buttons = document.querySelectorAll('button[data-key]');
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].addEventListener('click', function () {
+        showErr();
+        Homey.api('POST', '/key', { device: deviceId, key: this.getAttribute('data-key') })
+          .then(function () { setTimeout(refresh, 1500); }).catch(showErr);
+      });
+    }
+
+    var currentChannel = null;
+    var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    $('tabRemote').textContent = Homey.__('widget.remote');
+    $('tabGuide').textContent = Homey.__('widget.guide');
+    $('tabRecs').textContent = Homey.__('widget.recordings');
+    function show(tab) {
+      $('remote').style.display = tab === 'remote' ? 'block' : 'none';
+      $('guide').style.display = tab === 'guide' ? 'block' : 'none';
+      $('recs').style.display = tab === 'recs' ? 'block' : 'none';
+      $('tabRemote').classList.toggle('active', tab === 'remote');
+      $('tabGuide').classList.toggle('active', tab === 'guide');
+      $('tabRecs').classList.toggle('active', tab === 'recs');
+      if (tab === 'guide') loadGuide();
+      if (tab === 'recs') loadRecs(true);
+    }
+    $('tabRemote').addEventListener('click', function () { show('remote'); });
+    $('tabGuide').addEventListener('click', function () { show('guide'); });
+    $('tabRecs').addEventListener('click', function () { show('recs'); });
+
+    function recRow(r) {
+      return '<div class="row" data-id="' + esc(r.id) + '" data-kind="' + esc(r.kind) + '">'
+        + '<span class="poster" style="background-image:' + (r.image ? 'url(&quot;' + esc(r.image) + '&quot;)' : 'none') + '"></span>'
+        + '<div class="info"><div class="t1">' + (r.ongoing ? '<span class="live">●</span>' : '') + esc(r.title) + '</div>'
+        + (r.episode ? '<div class="t2">' + esc(r.episode) + '</div>' : '')
+        + '<div class="t2">' + esc(r.sub) + '</div></div>'
+        + (r.kind === 'show' ? '<span class="chev">›</span>' : '') + '</div>';
+    }
+    function bindRecs(container) {
+      var rowsEl = container.querySelectorAll('.row[data-id]');
+      for (var i = 0; i < rowsEl.length; i++) {
+        rowsEl[i].addEventListener('click', function () {
+          var id = this.getAttribute('data-id');
+          showErr();
+          if (this.getAttribute('data-kind') === 'show') { loadEpisodes(id); return; }
+          Homey.api('POST', '/play', { device: deviceId, recording: id })
+            .then(function () { show('remote'); setTimeout(refresh, 3000); }).catch(showErr);
+        });
+      }
+    }
+    function loadRecs(refreshList) {
+      Homey.api('GET', '/recordings' + (refreshList ? '?refresh=1' : '')).then(function (res) {
+        if (!res.items.length) { $('recs').innerHTML = '<p class="t2">' + esc(Homey.__('widget.no_recordings')) + '</p>'; return; }
+        $('recs').innerHTML = res.items.map(recRow).join('');
+        bindRecs($('recs'));
+      }).catch(showErr);
+    }
+    function loadEpisodes(showId) {
+      $('recs').innerHTML = '<p class="t2">…</p>';
+      Homey.api('GET', '/episodes?show=' + encodeURIComponent(showId)).then(function (items) {
+        $('recs').innerHTML = '<div class="row" id="recBack"><span class="chev">‹</span><div class="info"><div class="t1">'
+          + esc(Homey.__('keys.Escape')) + '</div></div></div>' + items.map(recRow).join('');
+        $('recBack').addEventListener('click', function () { loadRecs(false); });
+        bindRecs($('recs'));
+      }).catch(showErr);
+    }
+
+    function loadGuide() {
+      Homey.api('GET', '/guide').then(function (rows) {
+        var withData = rows.filter(function (r) { return r.now || r.next; });
+        if (!withData.length) { $('guide').innerHTML = '<p class="t2">' + esc(Homey.__('widget.no_guide')) + '</p>'; return; }
+        $('guide').innerHTML = withData.map(function (r) {
+          return '<div class="row' + (r.id === currentChannel ? ' on' : '') + '" data-id="' + esc(r.id) + '">'
+            + '<span class="num">' + esc(r.number || '') + '</span>'
+            + '<span class="logo" style="background-image:' + (r.logo ? 'url(&quot;' + esc(r.logo) + '&quot;)' : 'none') + '"></span>'
+            + '<div class="info"><div class="t1">' + esc(r.now ? r.now.title : r.name) + '</div>'
+            + (r.now ? '<div class="bar"><i style="width:' + r.now.progress + '%"></i></div>' : '')
+            + '<div class="t2">' + esc(r.next ? r.next.time + ' ' + r.next.title : (r.now ? r.now.time : '')) + '</div></div></div>';
+        }).join('');
+        var rowsEl = $('guide').querySelectorAll('.row');
+        for (var i = 0; i < rowsEl.length; i++) {
+          rowsEl[i].addEventListener('click', function () {
+            showErr();
+            Homey.api('POST', '/channel', { device: deviceId, channel: this.getAttribute('data-id') })
+              .then(function () { setTimeout(refresh, 2500); }).catch(showErr);
+          });
+        }
+      }).catch(showErr);
+    }
+
+    refresh();
+    setInterval(refresh, 5000);
+    setInterval(function () { if (!document.hidden && $('guide').style.display === 'block') loadGuide(); }, 60000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) refresh(); });
+  }
+</script>
+</body>
+</html>

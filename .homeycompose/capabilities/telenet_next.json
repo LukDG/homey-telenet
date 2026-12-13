@@ -1,0 +1,22 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Up next",
+    "nl": "Straks",
+    "de": "Danach",
+    "fr": "Ensuite",
+    "it": "A seguire",
+    "sv": "Härnäst",
+    "no": "Neste",
+    "es": "A continuación",
+    "da": "Næste",
+    "ru": "Далее",
+    "pl": "Następnie",
+    "ko": "다음 프로그램",
+    "ar": "التالي"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/next.svg"
+}

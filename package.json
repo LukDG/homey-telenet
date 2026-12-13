@@ -1,0 +1,19 @@
+{
+  "name": "be.lukdg.telenet",
+  "version": "2026.1213.0",
+  "private": true,
+  "description": "Homey app for the Telenet TV-box (LG Horizon platform)",
+  "main": "app.js",
+  "scripts": {
+    "test": "node test/probe.js",
+    "version:set": "node scripts/set-version.js",
+    "artwork": "python3 scripts/make-artwork.py"
+  },
+  "author": "Luk De Groote <luk@lukdg.be>",
+  "license": "MIT",
+  "dependencies": {
+    "jpeg-js": "^0.4.4",
+    "mqtt": "^5.10.0",
+    "pngjs": "^7.0.0"
+  }
+}
